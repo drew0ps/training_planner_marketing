@@ -26,8 +26,8 @@ up over time.
 In one paragraph
 TrainingPlanner plans strength training in cycles of any length, not just weeks. You lay a
 cycle out on a board, train it with every set starting from what you lifted last time, and
-when the cycle ends the next one is prescribed from what you logged: up where every rep
-was done, repeated where reps were missed. It runs on iPhone, iPad, Mac and Apple Watch,
+when the cycle ends the next one is written from what you logged and the plan's model: up
+where every rep was done, repeated where reps were missed. It runs on iPhone, iPad, Mac and Apple Watch,
 kept in sync through the user's private iCloud. There is no account and no server behind
 it: the App Store privacy label reads "Data Not Collected". The free app is a complete
 training log for one repeating plan; TrainingPlanner Pro adds structured plans with phases

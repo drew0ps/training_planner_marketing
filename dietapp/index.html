@@ -24,8 +24,8 @@
 <link rel="canonical" href="https://trainingplanner.pro/dietapp/">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="dietapp.css">
-<!-- COMING SOON: the app isn't on the App Store yet. Once its listing is live, the three "soon"
-     buttons become links to it and the JSON-LD gets its "installUrl" (README.md, DietApp Pro). -->
+<!-- On the App Store: the three download buttons and the JSON-LD's "installUrl" lead to the listing
+     (README.md, DietApp Pro). -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,6 +35,7 @@
   "operatingSystem": "iOS 26 or later",
   "applicationCategory": "HealthApplication",
   "url": "https://trainingplanner.pro/dietapp/",
+  "installUrl": "https://apps.apple.com/us/app/dietapp-pro/id6828400035",
   "description": "Log meals in seconds, follow your macros and see your progress take shape.",
   "author": { "@type": "Person", "name": "Adam Marton" },
   "offers": [
@@ -72,7 +73,9 @@
       <a href="#pro">Pro</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <span class="btn btn-ghost soon">Coming soon</span>
+    <a class="btn btn-primary" href="https://apps.apple.com/us/app/dietapp-pro/id6828400035">
+      Get the app
+    </a>
   </div>
 </header>
 
@@ -98,7 +101,7 @@
         <p class="lede">DietApp Pro logs what you eat in seconds, keeps your calories and macros in view,
           and shows your progress taking shape. Your data stays on your iPhone and in your own iCloud.</p>
         <div class="cta-row">
-          <span class="btn btn-ghost soon">Coming soon to the App Store</span>
+          <a class="btn btn-primary" href="https://apps.apple.com/us/app/dietapp-pro/id6828400035">Download on the App Store</a>
           <a class="btn btn-ghost" href="#motion">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
               <path d="M8 5.5v13a1 1 0 001.5.86l11-6.5a1 1 0 000-1.72l-11-6.5A1 1 0 008 5.5z"/>
@@ -121,8 +124,8 @@
       <div class="hero-visual">
         <div class="phone phone-main">
           <img src="screenshots/01-today.png" width="640" height="1336" fetchpriority="high"
-            alt="The Today tab: calories left for the day, protein, carbs and fat against their targets,
-              water, and the meals logged so far">
+            alt="The Today tab: the day as its title over the week, 1,019 kcal left in a ring with protein,
+              carbs, fat and water named around it, and the meals logged so far">
         </div>
         <div class="phone phone-back" aria-hidden="true">
           <img src="screenshots/05-log-hub.png" width="640" height="1336" loading="lazy" alt="">
@@ -192,25 +195,30 @@
       <div class="section-head">
         <p class="eyebrow">On your wrist</p>
         <h2 id="watch-title">iPhone and Apple Watch</h2>
-        <p>The Apple Watch app comes with the iPhone app. See the day as a watch face, log your usual
-          meal or a food you had lately in a tap, and add a glass of water, with the iPhone in another
-          room.</p>
+        <p>The Apple Watch app comes with the iPhone app, as four pages a swipe or a turn of the crown
+          apart: Today, Log, Water and Fasting. See what's left of the day, log your usual meal or a food
+          you had lately in a tap, and add a glass of water, with the iPhone in another room.</p>
       </div>
       <figure class="device device-watch">
         <div class="watch-pair">
+          <img src="screenshots/devices/watch-today.png" width="502" height="582" loading="lazy"
+            alt="Today on Apple Watch: 1,019 kcal left of 2,200 in a ring, with protein, carbs, fat and
+              water under it, each by name">
+          <img src="screenshots/devices/watch-log.png" width="502" height="582" loading="lazy"
+            alt="Log on Apple Watch: the usual breakfast to log in a tap, Quick Add Calories, and the
+              favorites under them">
+          <img src="screenshots/devices/watch-water.png" width="502" height="582" loading="lazy"
+            alt="Water on Apple Watch: 1.3 of 2 litres in a ring, a button that adds 250 ml, and 150,
+              330 and 500 ml under it">
           <img src="screenshots/devices/watch-face.png" width="502" height="582" loading="lazy"
             alt="The day as a watch face on Apple Watch: 1,019 kcal left, the calories round the bezel
               and protein, carbs and fat in three dials">
-          <img src="screenshots/devices/watch-log.png" width="502" height="582" loading="lazy"
-            alt="DietApp Pro on Apple Watch: 1,019 kcal left of 2,200, the macros and water in rings, and
-              the usual breakfast to log in a tap">
-          <img src="screenshots/devices/watch-water.png" width="502" height="582" loading="lazy"
-            alt="Water on Apple Watch: 1.3 litres so far, and buttons that add 150, 250, 330 or 500 ml">
         </div>
-        <figcaption><strong>Apple Watch</strong><span>The day as a watch face, with the calories round
-          the bezel and the macros in three dials; your usual meal and recent foods a tap away, water in
-          one press, Quick Add for calories, and the fasting timer to start or end a fast. Complications
-          put the calories, each macro, water and a running fast on the face you already wear.</span></figcaption>
+        <figcaption><strong>Apple Watch</strong><span>Today: your calories left in a ring, and your
+          macros and water by name; a tap shows the day as a watch face. Log: your usual meal, your
+          favorites and recent foods a tap away, and Quick Add for calories on the crown. Water in one
+          press, and the fasting timer to start or end a fast. Complications put the calories, each
+          macro, water and a running fast on the face you already wear.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -251,9 +259,9 @@
         <div class="step-copy">
           <span class="step-num" aria-hidden="true">2</span>
           <h3>Keep your day in view</h3>
-          <p>Today shows what's left of your calories, protein, carbs and fat, your water, and each meal
-            with what you planned beside what you ate. Set your own targets, or let the app suggest them
-            from your goal.</p>
+          <p>Today shows what's left of your calories, with protein, carbs, fat and water named around
+            it, the week as seven rings to tap through, and each meal with what you planned beside what
+            you ate. Set your own targets, or let the app suggest them from your goal.</p>
           <ul>
             <li>Fiber, sodium, caffeine and twenty vitamins and minerals, if you want to see them.</li>
             <li>A fasting timer, and your food library a tap away when logging: favorites, recent and
@@ -411,9 +419,9 @@
             </svg>
           </span>
           <h3>On your wrist</h3>
-          <p>The Apple Watch app keeps your favorites one tap from logged, adds a glass of water, and
-            shows the day as a watch face. Complications put the calories and each macro on your own
-            face. It works with the iPhone in another room.</p>
+          <p>The Apple Watch app shows what's left of the day, keeps your usual meal and your favorites
+            one tap from logged, and adds a glass of water. Complications put the calories and each
+            macro on your own face. It works with the iPhone in another room.</p>
         </article>
         <article class="card reveal">
           <span class="card-icon" aria-hidden="true">
@@ -503,6 +511,15 @@
         </div>
         <h3>One tap for the usual</h3>
         <p>Favorites, recent foods and saved meals.</p>
+      </li>
+      <li>
+        <div class="phone">
+          <img src="screenshots/14-quick-add.png" width="640" height="1336" loading="lazy"
+            alt="Adding Greek yogurt: 170 g on a dial with a minus and a plus, its calories and macros, and
+              what it does to the day">
+        </div>
+        <h3>The amount on a dial</h3>
+        <p>A minus, a plus, and what it does to your day.</p>
       </li>
     </ul>
   </section>
@@ -679,10 +696,10 @@
           <rect x="731" y="390" width="62" height="440" rx="31" style="fill: var(--mark-charcoal);"/>
         </svg>
         <h2>Log your next meal in seconds.</h2>
-        <p>Coming soon to the App Store, free to start. No account, nothing to set up, and your first meal
-          is a sentence away.</p>
+        <p>Free to start on the App Store. No account, nothing to set up, and your first meal is a
+          sentence away.</p>
         <div class="cta-row">
-          <span class="btn btn-ghost soon">Coming soon to the App Store</span>
+          <a class="btn btn-primary" href="https://apps.apple.com/us/app/dietapp-pro/id6828400035">Download on the App Store</a>
         </div>
       </div>
     </div>

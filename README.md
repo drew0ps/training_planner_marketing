@@ -129,19 +129,19 @@ client) are listed first, under Using TrainingPlanner. A post's section is its `
 `dietapp/` is DietApp Pro's page (the app repository is `../ios_diet_app`). It was the
 `ios_diet_app_marketing` site, which had no remote, and moved here on November 20, 2026.
 
-- **Not on the App Store yet:** the buttons say "Coming soon" (`<span class="btn btn-ghost soon">`) and
-  lead nowhere. Once the listing is live, make each one a link to its App Store URL
-  (`<a class="btn btn-primary" href="…">Download on the App Store</a>`, "Get the app" in the top bar),
-  add `installUrl` to the JSON-LD, and change "Coming soon to the App Store, free to start" in the closing
-  section. TrainingPlanner's home page has a panel for it below its closing section (`#dietapp` in
-  `index.html`), "Coming soon from the same developer": change that line then too.
+- **On the App Store:** the three buttons ("Get the app" in the top bar, "Download on the App Store" in
+  the hero and the closing section) and the JSON-LD's `installUrl` lead to the listing,
+  `https://apps.apple.com/us/app/dietapp-pro/id6828400035`, since December 1, 2026; they said "Coming
+  soon" until then. TrainingPlanner's home page has a panel for the app below its closing section
+  (`#dietapp` in `index.html`), "Also from the same developer".
 - **Copy** follows the App Store listing in `../ios_diet_app/docs/app-store-listing.md`: the feature
   lists, the free allowances (3 AI logs a week, 3 saved meals) and the Pro list. Meal photo logging is off
   in the app since 2.0.8, so the page doesn't offer it; scanning a nutrition label is still there.
 - **Pictures:** `make -C Branding all` in the app repository photographs the app and runs
   `dietapp/scripts/update-screenshots.sh` here (`make -C Branding site` only copies): the framed captures
-  at 640 px, three of the Apple Watch's as they are (`screenshots/devices/watch-*.png`), the link preview
-  from the search-results artwork and the touch icon.
+  at 640 px, the Apple Watch's as they are (`screenshots/devices/watch-*.png`: Today, Log, Water and
+  the watch face, which the page shows four in a row, two by two on a phone), the link preview from the
+  search-results artwork and the touch icon.
 - **Clips:** `make -C Branding clips` there films the app and runs `dietapp/scripts/update-clips.sh`
   here, which needs `ffmpeg` for the stills: the five clips the App Store's two app previews are cut
   from, each with its first frame, in `dietapp/clips/`. The "See it move" section plays them in the order

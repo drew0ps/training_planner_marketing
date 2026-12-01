@@ -17,8 +17,8 @@
   transform: none;
 }
 
-/* The watch pictures of the diet app stand larger than TrainingPlanner's: up to 14rem each. On
-   a narrow screen the three share the row, each giving way alike, rather than run off it. */
+/* The watch pictures of the diet app stand larger than TrainingPlanner's: up to 14rem each,
+   sharing the row and each giving way alike, rather than run off it. */
 
 .device-watch .watch-pair img {
   flex: 0 1 14rem;
@@ -26,18 +26,16 @@
   min-width: 0;
 }
 
-/* Until the App Store listing is live, the download buttons say so and lead nowhere: a ghost
-   button's outline that doesn't light up or press. */
+/* Four watches: in a row where there is room, two by two on a phone, where four in a row
+   would each be too small to read. */
 
-.btn.soon {
-  cursor: default;
-}
+@media (max-width: 40rem) {
+  .device-watch .watch-pair {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
 
-.btn.soon:active {
-  transform: none;
-}
-
-.btn-ghost.soon:hover {
-  border-color: var(--line);
-  color: var(--text);
+  .device-watch .watch-pair img {
+    flex: 0 1 calc(50% - 0.5rem);
+  }
 }

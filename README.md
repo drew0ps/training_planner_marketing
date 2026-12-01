@@ -56,7 +56,8 @@ HTML, `styles.css` and the images, with a few scripts that rewrite them.
   `scripts/set-notice.sh 2.4 2.3 "the Apple Watch, iPad and Mac apps, readiness and medals"` (the
   version in review, the one on the App Store, and what arrives with it). **On release day:**
   `scripts/set-notice.sh --clear`, then commit and push. It only rewrites what stands between the two
-  `notice` comments under `<body>`.
+  `notice` comments under `<body>`. DietApp Pro's page has the same notice from
+  `dietapp/scripts/set-notice.sh` (below).
 - **Campaigns:** `scripts/set-campaign.sh <provider token> [campaign]` adds the campaign to the
   download links of every page and the Smart App Banner of the home page, so App Analytics counts
   the installs that start here; `--clear` takes it off. The token comes from Generate Campaign Link in App Analytics.
@@ -134,6 +135,10 @@ client) are listed first, under Using TrainingPlanner. A post's section is its `
   `https://apps.apple.com/us/app/dietapp-pro/id6828400035`, since December 1, 2026; they said "Coming
   soon" until then. TrainingPlanner's home page has a panel for the app below its closing section
   (`#dietapp` in `index.html`), "Also from the same developer".
+- **A version in review:** `dietapp/scripts/set-notice.sh 2.0.16 2.0.12 "a new Today, amounts on a dial
+  and the Apple Watch app in four pages"` puts the site's notice on top of the page (the site's script,
+  pointed at this folder), and `dietapp/scripts/set-notice.sh --clear` takes it off on release day. Set
+  on December 1, 2026, when 2.0.16 was submitted with 2.0.12 on the App Store.
 - **Copy** follows the App Store listing in `../ios_diet_app/docs/app-store-listing.md`: the feature
   lists, the free allowances (3 AI logs a week, 3 saved meals) and the Pro list. Meal photo logging is off
   in the app since 2.0.8, so the page doesn't offer it; scanning a nutrition label is still there.

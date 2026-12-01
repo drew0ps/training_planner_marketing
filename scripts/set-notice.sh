@@ -6,7 +6,8 @@
 # Mac, whose App Store has the one before it.
 #
 # It rewrites what stands between the two "notice" comments under <body> in index.html and
-# press.html, and nothing else. Run it again to change the wording.
+# press.html, and nothing else. Run it again to change the wording. NOTICE_SITE names another
+# folder of pages to do it in: dietapp/scripts/set-notice.sh sets it, for DietApp Pro's page.
 #
 # Usage: scripts/set-notice.sh <version in review> <version on the App Store> [what arrives with it]
 #        scripts/set-notice.sh --mac <version out on iOS> <version on the Mac> [what arrives with it]
@@ -17,10 +18,10 @@
 #   scripts/set-notice.sh --mac 2.4.1 2.4 "a cleaner look with everything on cards"
 set -eu
 
-site="$(cd "$(dirname "$0")/.." && pwd)"
+site="${NOTICE_SITE:-$(cd "$(dirname "$0")/.." && pwd)}"
 
 if [ "${1:-}" = "" ]; then
-  sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'
   exit 2
 fi
 

@@ -1,0 +1,27 @@
+/* LandlordApp's pages: the site's stylesheet (../styles.css), and what differs from TrainingPlanner's
+   pages below. The app has a privacy policy and a support page here, no page of its own yet. */
+
+/* The app's icon stands for its mark in the bar. */
+
+.app-mark {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 22%;
+  vertical-align: middle;
+}
+
+/* Until the App Store listing is live, the download button says so and leads nowhere: a ghost
+   button's outline that doesn't light up or press. */
+
+.btn.soon {
+  cursor: default;
+}
+
+.btn.soon:active {
+  transform: none;
+}
+
+.btn-ghost.soon:hover {
+  border-color: var(--line);
+  color: var(--text);
+}

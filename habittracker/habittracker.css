@@ -44,3 +44,14 @@
 .plans {
   justify-content: center;
 }
+
+/* The screens in the home page's sideways strip: centred under their heading when the row fits, and
+   scrolling from the first picture when it doesn't (auto margins give way to the overflow). */
+
+.strip li:first-child {
+  margin-left: auto;
+}
+
+.strip li:last-child {
+  margin-right: auto;
+}

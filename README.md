@@ -138,7 +138,8 @@ client) are listed first, under Using TrainingPlanner. A post's section is its `
 - **A version in review:** `dietapp/scripts/set-notice.sh 2.0.16 2.0.12 "a new Today, amounts on a dial
   and the Apple Watch app in four pages"` puts the site's notice on top of the page (the site's script,
   pointed at this folder), and `dietapp/scripts/set-notice.sh --clear` takes it off on release day. Set
-  on December 1, 2026, when 2.0.16 was submitted with 2.0.12 on the App Store.
+  on December 1, 2026, when 2.0.16 was submitted with 2.0.12 on the App Store; taken off on December 3,
+  with 2.0.16 on the App Store since December 1.
 - **Copy** follows the App Store listing in `../ios_diet_app/docs/app-store-listing.md`: the feature
   lists, the free allowances (3 AI logs a week, 3 saved meals) and the Pro list. Meal photo logging is off
   in the app since 2.0.8, so the page doesn't offer it; scanning a nutrition label is still there.

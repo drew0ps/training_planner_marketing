@@ -19,6 +19,7 @@ HTML, `styles.css` and the images, with a few scripts that rewrite them.
 | `robots.txt`, `sitemap.xml` | For search engines. |
 | `blog/` | The blog: `index.html` lists the published posts, `feed.xml` is their Atom feed, each post is `<slug>.html`, and `media/` has every post's pictures, clips and covers. |
 | `_drafts/` | Posts waiting to be published, in the order of `_drafts/queue.txt`. Not on the site (see Blog below). `_drafts/media` is a link to `blog/media`. |
+| `_social/` | Each shared post's picture for Instagram, 4:5, made by `scripts/make-covers.swift --social`. Not on the site. |
 | `scripts/publish-post.py` | Publishes the next post in the queue and brings the blog's list, feed, sitemap and links up to date. |
 | `dietapp/` | DietApp Pro's page, trainingplanner.pro/dietapp/: the developer's other app, on this site's stylesheet with `dietapp.css` for its own mark. See DietApp Pro below. |
 | `scripts/update-blog-media.py` | Makes the pictures and clips the posts use from the app repository's captures. |
@@ -111,6 +112,9 @@ client) are listed first, under Using TrainingPlanner. A post's section is its `
 - **Covers:** `swift scripts/make-covers.swift` draws `blog/media/covers/<slug>.jpg` for every post, with its
   title and the first phone screen it shows, or the one its `<meta name="tp:cover-screen">` names; run it after
   `update-blog-media.py` and after changing a title.
+- **On Instagram and Facebook:** `swift scripts/make-covers.swift --social <slug> …` draws
+  `_social/<slug>.jpg`, the post's title and screen in 4:5, for Instagram, whose grid crops a wide cover; not
+  on the site. Facebook takes the post's link, and shows its cover.
 - **A new post:** copy a draft, change its slug, words and pictures, add it to `queue.txt`, then run the media
   script and the covers.
 - **On the home page:** "From the blog" (`#from-the-blog` in `index.html`) shows three published posts on the

@@ -9,6 +9,13 @@
 //   swift scripts/make-covers.swift <slug> …   those posts
 //
 //   → blog/media/covers/<slug>.jpg, as JPEG: a link preview is fetched by every app it's shared to
+//
+//   swift scripts/make-covers.swift --social <slug> …
+//
+//   → _social/<slug>.jpg, 1080 × 1350 (4:5) for Instagram, where a wide picture is cropped on the
+//   profile's grid: the mark and the name at the top, the eyebrow and title below them, and the
+//   phone screen centred under the words, running off the bottom edge. Not on the site: Jekyll
+//   leaves out folders that start with _
 import AppKit
 
 let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
@@ -103,9 +110,10 @@ func glow(_ ctx: CGContext, center: CGPoint, radius: CGFloat, color: NSColor) {
     ctx.drawRadialGradient(gradient, startCenter: center, startRadius: 0, endCenter: center, endRadius: radius, options: [])
 }
 
-/// The title in the largest size, from 66 down, that fits four lines of the width.
-func titleText(_ title: String, width: CGFloat) -> NSAttributedString {
-    var fontSize: CGFloat = 66
+/// The title in the largest size, from `largest` down, that fits `lines` lines of the width.
+func titleText(_ title: String, width: CGFloat, largest: CGFloat = 66,
+               lines: CGFloat = 4) -> NSAttributedString {
+    var fontSize = largest
     while true {
         let paragraph = NSMutableParagraphStyle()
         paragraph.lineBreakMode = .byWordWrapping
@@ -115,7 +123,7 @@ func titleText(_ title: String, width: CGFloat) -> NSAttributedString {
             .paragraphStyle: paragraph, .kern: -fontSize * 0.02])
         let height = attributed.boundingRect(with: CGSize(width: width, height: 2000),
                                              options: [.usesLineFragmentOrigin, .usesFontLeading]).height
-        if height <= fontSize * 1.05 * 4 || fontSize <= 36 { return attributed }
+        if height <= fontSize * 1.05 * lines || fontSize <= 36 { return attributed }
         fontSize -= 2
     }
 }
@@ -184,17 +192,92 @@ func draw(_ post: Post) -> Data? {
     return NSBitmapImageRep(cgImage: image).representation(using: .jpeg, properties: [.compressionFactor: 0.86])
 }
 
-let wanted = Array(CommandLine.arguments.dropFirst())
-let output = root.appendingPathComponent("blog/media/covers")
+/// The 4:5 picture for Instagram: the same ground, words and screen, stacked.
+func drawSocial(_ post: Post) -> Data? {
+    let canvas = CGSize(width: 1080, height: 1350)
+    let alpha = CGImageAlphaInfo.premultipliedLast.rawValue
+    guard let ctx = CGContext(data: nil, width: Int(canvas.width), height: Int(canvas.height),
+                              bitsPerComponent: 8, bytesPerRow: 0, space: srgb, bitmapInfo: alpha)
+    else { return nil }
+    NSGraphicsContext.saveGraphicsState()
+    NSGraphicsContext.current = NSGraphicsContext(cgContext: ctx, flipped: false)
+
+    let colors = [ground.cgColor, deep.cgColor] as CFArray
+    if let gradient = CGGradient(colorsSpace: srgb, colors: colors, locations: [0, 1]) {
+        ctx.drawLinearGradient(gradient, start: CGPoint(x: 0, y: canvas.height), end: .zero, options: [])
+    }
+    glow(ctx, center: CGPoint(x: 940, y: 1380), radius: 780, color: teal.withAlphaComponent(0.22))
+    glow(ctx, center: CGPoint(x: -80, y: -60), radius: 640, color: teal.withAlphaComponent(0.14))
+
+    // The mark and the name, at the top; the site on the right
+    let left: CGFloat = 72, width = canvas.width - 2 * left
+    drawMark(in: CGRect(x: left, y: canvas.height - 72 - 48, width: 48, height: 48), context: ctx)
+    let name = NSAttributedString(string: "TrainingPlanner", attributes: [
+        .font: NSFont.systemFont(ofSize: 30, weight: .heavy), .foregroundColor: text, .kern: -0.5])
+    name.draw(at: CGPoint(x: left + 64, y: canvas.height - 72 - 42))
+    let site = NSAttributedString(string: "trainingplanner.pro", attributes: [
+        .font: NSFont.systemFont(ofSize: 24, weight: .semibold), .foregroundColor: muted])
+    site.draw(at: CGPoint(x: canvas.width - left - site.size().width, y: canvas.height - 72 - 38))
+
+    // The eyebrow and the title
+    let eyebrow = NSAttributedString(string: post.eyebrow.uppercased(), attributes: [
+        .font: NSFont.systemFont(ofSize: 26, weight: .bold), .foregroundColor: teal, .kern: 3])
+    eyebrow.draw(at: CGPoint(x: left, y: canvas.height - 204))
+    let title = titleText(post.title, width: width, largest: 80, lines: 3)
+    let titleHeight = title.boundingRect(with: CGSize(width: width, height: 2000),
+                                         options: [.usesLineFragmentOrigin, .usesFontLeading]).height
+    let titleTop = canvas.height - 232
+    title.draw(with: CGRect(x: left, y: titleTop - titleHeight, width: width, height: titleHeight),
+               options: [.usesLineFragmentOrigin, .usesFontLeading])
+
+    // The phone screen, centred under the words, running off the bottom edge
+    if let url = post.screen, let image = NSImage(contentsOf: url),
+       let cg = image.cgImage(forProposedRect: nil, context: nil, hints: nil) {
+        let phoneWidth: CGFloat = 560
+        let phoneHeight = phoneWidth * CGFloat(cg.height) / CGFloat(cg.width)
+        let top = titleTop - titleHeight - 64
+        let frame = CGRect(x: (canvas.width - phoneWidth) / 2, y: top - phoneHeight,
+                           width: phoneWidth, height: phoneHeight)
+        ctx.saveGState()
+        ctx.setShadow(offset: CGSize(width: 0, height: -24), blur: 60,
+                      color: NSColor.black.withAlphaComponent(0.55).cgColor)
+        let shape = CGPath(roundedRect: frame, cornerWidth: 64, cornerHeight: 64, transform: nil)
+        ctx.addPath(shape)
+        ctx.setFillColor(deep.cgColor)
+        ctx.fillPath()
+        ctx.restoreGState()
+        ctx.saveGState()
+        ctx.addPath(shape)
+        ctx.clip()
+        ctx.draw(cg, in: frame)
+        ctx.restoreGState()
+        ctx.addPath(shape)
+        ctx.setStrokeColor(NSColor.white.withAlphaComponent(0.14).cgColor)
+        ctx.setLineWidth(3)
+        ctx.strokePath()
+    }
+
+    NSGraphicsContext.restoreGraphicsState()
+    guard let image = ctx.makeImage() else { return nil }
+    return NSBitmapImageRep(cgImage: image).representation(using: .jpeg,
+                                                           properties: [.compressionFactor: 0.9])
+}
+
+var arguments = Array(CommandLine.arguments.dropFirst())
+let social = arguments.first == "--social"
+if social { arguments.removeFirst() }
+let folder = social ? "_social" : "blog/media/covers"
+let output = root.appendingPathComponent(folder)
 try? fm.createDirectory(at: output, withIntermediateDirectories: true)
 var written = 0
-for post in posts(wanted) {
+for post in posts(arguments) {
     if post.screen.map({ !fm.fileExists(atPath: $0.path) }) ?? true {
         print("\(post.slug): its phone screen isn't in blog/media yet; drawn without it")
     }
-    guard let data = draw(Post(slug: post.slug, title: post.title, eyebrow: post.eyebrow,
-                               screen: post.screen.flatMap { fm.fileExists(atPath: $0.path) ? $0 : nil })) else { continue }
+    let found = Post(slug: post.slug, title: post.title, eyebrow: post.eyebrow,
+                     screen: post.screen.flatMap { fm.fileExists(atPath: $0.path) ? $0 : nil })
+    guard let data = social ? drawSocial(found) : draw(found) else { continue }
     try data.write(to: output.appendingPathComponent("\(post.slug).jpg"))
     written += 1
 }
-print("\(written) covers in blog/media/covers")
+print("\(written) \(social ? "pictures" : "covers") in \(folder)")

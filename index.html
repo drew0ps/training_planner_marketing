@@ -1131,6 +1131,21 @@
 </footer>
 
 <script>
+  // A visitor sent by an ad has its App Store Connect campaign in the address
+  // (trainingplanner.pro/?ct=meta-us-2026-12): the page's App Store links then carry it, so App
+  // Analytics counts the installs that start here under that campaign. Nothing is stored or
+  // sent anywhere else. The provider token is the one Generate Campaign Link gives.
+  const adCampaign = new URLSearchParams(location.search).get("ct");
+  if (adCampaign && /^[A-Za-z0-9_-]{1,40}$/.test(adCampaign)) {
+    const tagged = new URLSearchParams({ pt: "129644199", ct: adCampaign, mt: "8" }).toString();
+    const appStoreLinks = 'a[href^="https://apps.apple.com/"][href*="/id6824840650"]';
+    document.querySelectorAll(appStoreLinks).forEach((link) => {
+      const url = new URL(link.href);
+      url.search = tagged;
+      link.href = url.toString();
+    });
+  }
+
   // Shows a hairline under the top bar once the page has scrolled.
   const topbar = document.querySelector(".topbar");
   const update = () => topbar.classList.toggle("scrolled", window.scrollY > 8);

@@ -2,8 +2,9 @@
 // Draws the blog's covers: the picture a link to a post shows (og:image) and the card on the
 // blog's list. 1200 × 630, in the Slate look of the app and the site: the post's eyebrow and
 // title on the left, the mark and the name below them, and the first phone screen the post
-// shows on the right, from blog/media (scripts/update-blog-media.py puts it there first). A post
-// can name another with <meta name="tp:cover-screen" content="media/iphone/….jpg">.
+// shows on the right, from blog/media (scripts/update-blog-media.py puts it there first), in the
+// iPhone it was taken on: Apple's chrome from Xcode's simulator profiles, as on the App Store. A
+// post can name another screen with <meta name="tp:cover-screen" content="media/iphone/….jpg">.
 //
 //   swift scripts/make-covers.swift            every post in _drafts/ and blog/
 //   swift scripts/make-covers.swift <slug> …   those posts
@@ -110,6 +111,79 @@ func glow(_ ctx: CGContext, center: CGPoint, radius: CGFloat, color: NSColor) {
     ctx.drawRadialGradient(gradient, startCenter: center, startRadius: 0, endCenter: center, endRadius: radius, options: [])
 }
 
+/// Apple's own iPhone 17 Pro Max, the simulator the blog's captures are taken on, as the app's
+/// App Store pictures draw it (Branding/make-screenshots.swift in the app repository): the chrome
+/// artwork, 474 × 990 pt around a 440 × 956 pt display, and the display's mask, from the
+/// simulator profiles Xcode installs.
+let chrome: (composite: CGPDFPage, mask: CGPDFPage) = {
+    let bundle = URL(fileURLWithPath: "/Library/Developer/CoreSimulator/Profiles/DeviceTypes")
+        .appendingPathComponent("iPhone 17 Pro Max.simdevicetype")
+    let profileURL = bundle.appendingPathComponent("Contents/Resources/profile.plist")
+    if let data = try? Data(contentsOf: profileURL),
+       let profile = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
+       let chromeID = profile["chromeIdentifier"] as? String,
+       let maskID = profile["framebufferMask"] as? String {
+        let chromeName = chromeID.split(separator: ".").last.map(String.init) ?? ""
+        let compositeURL = URL(fileURLWithPath: "/Library/Developer/DeviceKit/Chrome")
+            .appendingPathComponent("\(chromeName).devicechrome/Contents/Resources/PhoneComposite.pdf")
+        let maskURL = bundle.appendingPathComponent("Contents/Resources/\(maskID).pdf")
+        if let composite = CGPDFDocument(compositeURL as CFURL)?.page(at: 1),
+           let mask = CGPDFDocument(maskURL as CFURL)?.page(at: 1) {
+            return (composite, mask)
+        }
+    }
+    fatalError("The iPhone 17 Pro Max simulator's device chrome wasn't found under /Library/Developer; "
+               + "install the iOS simulator runtime (Xcode › Settings › Components) and run again")
+}()
+
+/// An iPhone showing `screen`, its display `screenWidth` wide, centred on `centerX` with the
+/// top of the phone at `top` (the context's origin is bottom-left): Apple's chrome, the capture
+/// clipped to the display's mask, and the Dynamic Island, which a simulator's capture leaves out.
+func drawPhone(_ screen: CGImage, centerX: CGFloat, top: CGFloat, screenWidth: CGFloat, in ctx: CGContext) {
+    let unit = screenWidth / 440
+    let box = CGRect(x: centerX - 237 * unit, y: top - 990 * unit, width: 474 * unit, height: 990 * unit)
+    let display = box.insetBy(dx: 17 * unit, dy: 17 * unit)
+
+    // The body's shadow on the ground
+    ctx.saveGState()
+    ctx.setShadow(offset: CGSize(width: 0, height: -18 * unit), blur: 60 * unit,
+                  color: NSColor.black.withAlphaComponent(0.6).cgColor)
+    ctx.addPath(CGPath(roundedRect: box, cornerWidth: 80 * unit, cornerHeight: 80 * unit, transform: nil))
+    ctx.setFillColor(deep.cgColor)
+    ctx.fillPath()
+    ctx.restoreGState()
+
+    // The chrome, as vectors
+    let chromeBox = chrome.composite.getBoxRect(.mediaBox)
+    ctx.saveGState()
+    ctx.translateBy(x: box.minX, y: box.minY)
+    ctx.scaleBy(x: box.width / chromeBox.width, y: box.height / chromeBox.height)
+    ctx.drawPDFPage(chrome.composite)
+    ctx.restoreGState()
+
+    // The capture, kept only where the display's mask is opaque
+    let pixels = CGSize(width: display.width.rounded(), height: display.height.rounded())
+    if let layer = CGContext(data: nil, width: Int(pixels.width), height: Int(pixels.height),
+                             bitsPerComponent: 8, bytesPerRow: 0, space: srgb,
+                             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) {
+        layer.interpolationQuality = .high
+        layer.draw(screen, in: CGRect(origin: .zero, size: pixels))
+        layer.setBlendMode(.destinationIn)
+        let maskBox = chrome.mask.getBoxRect(.mediaBox)
+        layer.scaleBy(x: pixels.width / maskBox.width, y: pixels.height / maskBox.height)
+        layer.drawPDFPage(chrome.mask)
+        if let clipped = layer.makeImage() { ctx.draw(clipped, in: display) }
+    }
+
+    // The Dynamic Island, between the clock and the status icons
+    let island = CGRect(x: display.midX - 63 * unit, y: display.maxY - 11 * unit - 37 * unit,
+                        width: 126 * unit, height: 37 * unit)
+    ctx.addPath(CGPath(roundedRect: island, cornerWidth: island.height / 2, cornerHeight: island.height / 2,
+                       transform: nil))
+    ctx.setFillColor(NSColor.black.cgColor)
+    ctx.fillPath()
+}
+
 /// The title in the largest size, from `largest` down, that fits `lines` lines of the width.
 func titleText(_ title: String, width: CGFloat, largest: CGFloat = 66,
                lines: CGFloat = 4) -> NSAttributedString {
@@ -142,28 +216,10 @@ func draw(_ post: Post) -> Data? {
     glow(ctx, center: CGPoint(x: 1050, y: 640), radius: 620, color: teal.withAlphaComponent(0.22))
     glow(ctx, center: CGPoint(x: -80, y: -60), radius: 520, color: teal.withAlphaComponent(0.14))
 
-    // The phone screen, on the right, running off the bottom edge
+    // The phone, on the right, running off the bottom edge
     if let url = post.screen, let image = NSImage(contentsOf: url),
        let cg = image.cgImage(forProposedRect: nil, context: nil, hints: nil) {
-        let width: CGFloat = 330
-        let height = width * CGFloat(cg.height) / CGFloat(cg.width)
-        let frame = CGRect(x: 800, y: size.height - 64 - height, width: width, height: height)
-        ctx.saveGState()
-        ctx.setShadow(offset: CGSize(width: 0, height: -18), blur: 44, color: NSColor.black.withAlphaComponent(0.55).cgColor)
-        let shape = CGPath(roundedRect: frame, cornerWidth: 38, cornerHeight: 38, transform: nil)
-        ctx.addPath(shape)
-        ctx.setFillColor(deep.cgColor)
-        ctx.fillPath()
-        ctx.restoreGState()
-        ctx.saveGState()
-        ctx.addPath(shape)
-        ctx.clip()
-        ctx.draw(cg, in: frame)
-        ctx.restoreGState()
-        ctx.addPath(shape)
-        ctx.setStrokeColor(NSColor.white.withAlphaComponent(0.14).cgColor)
-        ctx.setLineWidth(2)
-        ctx.strokePath()
+        drawPhone(cg, centerX: 965, top: size.height - 56, screenWidth: 318, in: ctx)
     }
 
     // The words, on the left
@@ -230,31 +286,10 @@ func drawSocial(_ post: Post) -> Data? {
     title.draw(with: CGRect(x: left, y: titleTop - titleHeight, width: width, height: titleHeight),
                options: [.usesLineFragmentOrigin, .usesFontLeading])
 
-    // The phone screen, centred under the words, running off the bottom edge
+    // The phone, centred under the words, running off the bottom edge
     if let url = post.screen, let image = NSImage(contentsOf: url),
        let cg = image.cgImage(forProposedRect: nil, context: nil, hints: nil) {
-        let phoneWidth: CGFloat = 560
-        let phoneHeight = phoneWidth * CGFloat(cg.height) / CGFloat(cg.width)
-        let top = titleTop - titleHeight - 64
-        let frame = CGRect(x: (canvas.width - phoneWidth) / 2, y: top - phoneHeight,
-                           width: phoneWidth, height: phoneHeight)
-        ctx.saveGState()
-        ctx.setShadow(offset: CGSize(width: 0, height: -24), blur: 60,
-                      color: NSColor.black.withAlphaComponent(0.55).cgColor)
-        let shape = CGPath(roundedRect: frame, cornerWidth: 64, cornerHeight: 64, transform: nil)
-        ctx.addPath(shape)
-        ctx.setFillColor(deep.cgColor)
-        ctx.fillPath()
-        ctx.restoreGState()
-        ctx.saveGState()
-        ctx.addPath(shape)
-        ctx.clip()
-        ctx.draw(cg, in: frame)
-        ctx.restoreGState()
-        ctx.addPath(shape)
-        ctx.setStrokeColor(NSColor.white.withAlphaComponent(0.14).cgColor)
-        ctx.setLineWidth(3)
-        ctx.strokePath()
+        drawPhone(cg, centerX: canvas.width / 2, top: titleTop - titleHeight - 56, screenWidth: 540, in: ctx)
     }
 
     NSGraphicsContext.restoreGraphicsState()

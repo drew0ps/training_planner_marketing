@@ -111,7 +111,9 @@ client) are listed first, under Using TrainingPlanner. A post's section is its `
   the same file as `simplePushLegsPull`, though it isn't one of the app's templates.
 - **Covers:** `swift scripts/make-covers.swift` draws `blog/media/covers/<slug>.jpg` for every post, with its
   title and the first phone screen it shows, or the one its `<meta name="tp:cover-screen">` names; run it after
-  `update-blog-media.py` and after changing a title.
+  `update-blog-media.py` and after changing a title. The screen is in an iPhone 17 Pro Max drawn from the
+  simulator's own device artwork, as the App Store pictures are, so it needs Xcode and that simulator
+  installed.
 - **On Instagram and Facebook:** `swift scripts/make-covers.swift --social <slug> …` draws
   `_social/<slug>.jpg`, the post's title and screen in 4:5, for Instagram, whose grid crops a wide cover; not
   on the site. Facebook takes the post's link, and shows its cover.

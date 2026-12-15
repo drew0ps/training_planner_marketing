@@ -67,18 +67,18 @@
   <!-- blog -->
   <url>
     <loc>https://trainingplanner.pro/blog/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://trainingplanner.pro/blog/quick-start-push-legs-pull.html</loc>
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
-    <loc>https://trainingplanner.pro/blog/progressive-overload.html</loc>
+    <loc>https://trainingplanner.pro/blog/double-progression.html</loc>
     <lastmod>2026-11-21</lastmod>
   </url>
   <url>
-    <loc>https://trainingplanner.pro/blog/double-progression.html</loc>
+    <loc>https://trainingplanner.pro/blog/progressive-overload.html</loc>
     <lastmod>2026-11-21</lastmod>
   </url>
   <url>
@@ -88,6 +88,18 @@
   <url>
     <loc>https://trainingplanner.pro/blog/how-a-training-plan-is-built.html</loc>
     <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/full-body-a-b.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/coaching-trainer-and-client.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/linear-progression.html</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <!-- /blog -->
 </urlset>

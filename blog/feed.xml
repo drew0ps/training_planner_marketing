@@ -5,8 +5,35 @@
   <link href="https://trainingplanner.pro/blog/"/>
   <link rel="self" href="https://trainingplanner.pro/blog/feed.xml"/>
   <id>https://trainingplanner.pro/blog/</id>
-  <updated>2026-12-01T08:00:00Z</updated>
+  <updated>2026-12-15T08:00:00Z</updated>
   <author><name>Adam Marton</name></author>
+  <entry>
+    <title>Full Body A/B: a first barbell program, every other day</title>
+    <link href="https://trainingplanner.pro/blog/full-body-a-b.html"/>
+    <id>https://trainingplanner.pro/blog/full-body-a-b.html</id>
+    <published>2026-12-15T08:00:00Z</published>
+    <updated>2026-12-15T08:00:00Z</updated>
+    <summary>Two full-body barbell workouts on alternate days, three sets of five on the squat, bench, press, row and deadlift, with a little more weight every time you get all your reps. How Full Body A/B works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Coaching: how a trainer and a client work together in TrainingPlanner</title>
+    <link href="https://trainingplanner.pro/blog/coaching-trainer-and-client.html"/>
+    <id>https://trainingplanner.pro/blog/coaching-trainer-and-client.html</id>
+    <published>2026-12-15T08:00:00Z</published>
+    <updated>2026-12-15T08:00:00Z</updated>
+    <summary>A client sends a report of their training as one file; the trainer reads every set, adjusts the program or writes a new one, and sends a file back. How coaching works in TrainingPlanner on both sides, with no account and no server, and what's free.</summary>
+    <category term="Guides"/>
+  </entry>
+  <entry>
+    <title>Linear progression: add weight every time you get all your reps</title>
+    <link href="https://trainingplanner.pro/blog/linear-progression.html"/>
+    <id>https://trainingplanner.pro/blog/linear-progression.html</id>
+    <published>2026-12-15T08:00:00Z</published>
+    <updated>2026-12-15T08:00:00Z</updated>
+    <summary>The simplest progression there is: complete every rep and the weight goes up next time; miss and it stays. How linear progression works, how big the steps should be, when it stops working, and how to set it up in TrainingPlanner.</summary>
+    <category term="Training"/>
+  </entry>
   <entry>
     <title>5×5 Strength: five sets of five on the big barbell lifts</title>
     <link href="https://trainingplanner.pro/blog/five-by-five-strength.html"/>
@@ -26,21 +53,21 @@
     <category term="Training"/>
   </entry>
   <entry>
-    <title>Progressive overload: the one rule behind every program</title>
-    <link href="https://trainingplanner.pro/blog/progressive-overload.html"/>
-    <id>https://trainingplanner.pro/blog/progressive-overload.html</id>
-    <published>2026-11-21T08:00:00Z</published>
-    <updated>2026-11-21T08:00:00Z</updated>
-    <summary>Muscles and strength grow when training asks a little more of them than last time. What progressive overload is, the ways to add to it, how to tell it's working, and how TrainingPlanner keeps track of it set by set.</summary>
-    <category term="Training"/>
-  </entry>
-  <entry>
     <title>Double progression: add reps, then weight</title>
     <link href="https://trainingplanner.pro/blog/double-progression.html"/>
     <id>https://trainingplanner.pro/blog/double-progression.html</id>
     <published>2026-11-21T08:00:00Z</published>
     <updated>2026-11-21T08:00:00Z</updated>
     <summary>Work in a rep range, add reps at the same weight until every set reaches the top, then add weight and start again at the bottom. How double progression works, why it suits muscle growth and dumbbells, and how to set it up in TrainingPlanner.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Progressive overload: the one rule behind every program</title>
+    <link href="https://trainingplanner.pro/blog/progressive-overload.html"/>
+    <id>https://trainingplanner.pro/blog/progressive-overload.html</id>
+    <published>2026-11-21T08:00:00Z</published>
+    <updated>2026-11-21T08:00:00Z</updated>
+    <summary>Muscles and strength grow when training asks a little more of them than last time. What progressive overload is, the ways to add to it, how to tell it's working, and how TrainingPlanner keeps track of it set by set.</summary>
     <category term="Training"/>
   </entry>
   <entry>

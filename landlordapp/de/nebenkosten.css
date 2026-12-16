@@ -1,0 +1,731 @@
+/* The Nebenkosten calculator on LandlordApp's German page: the form, the statement it shows, and
+   the statement alone on paper. The colours are the site's (../../styles.css). */
+
+[hidden] {
+  display: none !important;
+}
+
+/* The calculator sits right under the hero, so its section starts closer than the others. */
+
+.rechner {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.calc {
+  --warn: #B4491F;
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (prefers-color-scheme: dark) {
+  .calc {
+    --warn: #FAB387;
+  }
+}
+
+@media (min-width: 64rem) {
+  .calc {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .calc-result {
+    position: sticky;
+    top: 5.25rem;
+    max-height: calc(100vh - 6.5rem);
+    overflow-y: auto;
+  }
+}
+
+.calc-form,
+.calc-result {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.calc-form {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.calc fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.calc legend {
+  margin-bottom: 0.85rem;
+  padding: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.calc legend span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* Fields: a label over its input, side by side where there is room. */
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.field label,
+.field .label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.calc input[type="text"],
+.calc input[type="date"],
+.calc select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-strong);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.calc input[inputmode="decimal"] {
+  font-variant-numeric: tabular-nums;
+}
+
+.calc input[aria-invalid="true"] {
+  border-color: var(--warn);
+}
+
+.calc .hint {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.calc .error {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--warn);
+}
+
+/* Small buttons inside the calculator: the period presets, a new line, the example. */
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.chip-row.after {
+  margin: 0.85rem 0 0;
+}
+
+.chip-row.last {
+  margin-bottom: 0;
+}
+
+.field.below {
+  margin-top: 0.85rem;
+}
+
+.chip {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.chip:hover,
+.chip:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.calc button.btn {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.calc button.btn-ghost {
+  border: 1px solid var(--line);
+}
+
+/* A cost line: its name and amount, the flat's key, and how a tenant's change splits it. */
+
+.nk-lines {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.nk-line {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--accent-soft);
+}
+
+.nk-line .line-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.nk-line .line-head .field:first-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 30rem) {
+  .nk-line .line-head {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  }
+
+  .nk-line .line-head .field:first-child {
+    grid-column: auto;
+  }
+}
+
+.nk-remove {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-strong);
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.nk-remove:hover,
+.nk-remove:focus-visible {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.share-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.share-grid select {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 30rem) {
+  .share-grid {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+
+  .share-grid select {
+    grid-column: auto;
+  }
+}
+
+.share-grid .of {
+  padding-bottom: 0.7rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  font-size: 0.95rem;
+}
+
+.check input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--accent);
+}
+
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin-bottom: 0.6rem;
+}
+
+/* The result: the balance in a line, then the statement as it is handed over. */
+
+.calc-result h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.waiting {
+  margin-top: 0.6rem;
+  color: var(--muted);
+}
+
+.balance {
+  margin: 0.85rem 0 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
+  background: var(--accent-soft);
+}
+
+.balance .kind {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.balance .amount {
+  display: block;
+  font-size: clamp(1.9rem, 5vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.balance .explained {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.sheet h4 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.sheet dl {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+.sheet dl div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.sheet dt {
+  color: var(--muted);
+}
+
+.sheet dd {
+  margin: 0;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-inline: -0.25rem;
+  padding-inline: 0.25rem;
+}
+
+.sheet table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.sheet th,
+.sheet td {
+  padding: 0.5rem 0.9rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+
+.sheet thead th {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.sheet tbody th {
+  font-weight: 700;
+}
+
+.sheet .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet th:last-child,
+.sheet td:last-child {
+  padding-right: 0;
+}
+
+.sheet tfoot th {
+  text-align: right;
+  color: var(--muted);
+}
+
+.sheet tfoot .strong th,
+.sheet tfoot .strong td,
+.sheet tfoot .balance-row th,
+.sheet tfoot .balance-row td {
+  font-weight: 800;
+  color: var(--text);
+}
+
+.sheet tfoot .balance-row th,
+.sheet tfoot .balance-row td {
+  border-bottom: 0;
+  font-size: 1rem;
+}
+
+/* On a screen the table's six columns rarely fit beside the form or on a phone: each line is a
+   block, its name and the tenancy's amount on top and the rest below, each with its column's name.
+   On paper it is the table. */
+
+@media screen {
+  .table-scroll {
+    overflow-x: visible;
+  }
+
+  .sheet table,
+  .sheet tbody,
+  .sheet tfoot {
+    display: block;
+    min-width: 0;
+  }
+
+  .sheet thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .sheet tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sheet tbody th,
+  .sheet tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .sheet tbody td,
+  .sheet tbody td.num {
+    grid-column: 1 / -1;
+    text-align: left;
+    white-space: normal;
+    color: var(--muted);
+  }
+
+  .sheet tbody td::before {
+    content: attr(data-label) ": ";
+  }
+
+  .sheet tbody td:last-child {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .sheet tbody td:last-child::before {
+    content: none;
+  }
+
+  .sheet tfoot tr {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sheet tfoot th,
+  .sheet tfoot td {
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .sheet tfoot .balance-row {
+    border-bottom: 0;
+  }
+}
+
+@media screen and (max-width: 30rem) {
+  .sheet dl div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.sheet .notes {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.sheet .notes li + li {
+  margin-top: 0.35rem;
+}
+
+.sheet .signature {
+  display: none;
+}
+
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.25rem;
+}
+
+.sheet-actions .hint {
+  flex: 1 1 12rem;
+}
+
+.calc-foot {
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* The legal notes: prose in the width of the support pages. */
+
+.sources {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.sources ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.sources li + li {
+  margin-top: 0.6rem;
+}
+
+.sources .disclaimer {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.sources h3 {
+  margin: 2rem 0 0.75rem;
+}
+
+.month-table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sources .table-note {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.month-table th,
+.month-table td {
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.month-table th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.month-table thead th {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.month-table tbody th {
+  font-weight: 700;
+}
+
+/* The sign-up: one button once the beta's link is there, a line until then. */
+
+.closing .soon-line {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* On paper: the statement and nothing else, black on white. */
+
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #FFFFFF;
+    --bg-deep: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-strong: #FFFFFF;
+    --line: #9AA0A6;
+    --text: #000000;
+    --muted: #333333;
+    --accent: #000000;
+    --accent-soft: #FFFFFF;
+    --shadow: none;
+  }
+
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  body {
+    background: #FFFFFF;
+    font-size: 11pt;
+  }
+
+  body::before,
+  .topbar,
+  .hero,
+  footer,
+  main > section:not(.rechner),
+  .rechner .section-head,
+  .calc-form,
+  .calc-foot,
+  .balance,
+  .calc-result > h3,
+  .sheet-actions,
+  .waiting {
+    display: none !important;
+  }
+
+  .rechner,
+  .section {
+    padding: 0;
+  }
+
+  .wrap {
+    width: 100%;
+  }
+
+  .calc {
+    display: block;
+  }
+
+  .calc-result {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+  }
+
+  .reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .sheet h4 {
+    margin-bottom: 6mm;
+    font-size: 16pt;
+  }
+
+  .sheet dl {
+    margin-bottom: 8mm;
+    font-size: 11pt;
+  }
+
+  .table-scroll {
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sheet table {
+    min-width: 0;
+    font-size: 9.5pt;
+  }
+
+  .sheet tr {
+    break-inside: avoid;
+  }
+
+  .sheet .notes {
+    margin-top: 8mm;
+    font-size: 9.5pt;
+  }
+
+  .sheet .signature {
+    display: block;
+    margin-top: 18mm;
+    font-size: 10pt;
+    color: #333333;
+  }
+}

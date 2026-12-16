@@ -165,6 +165,27 @@ client) are listed first, under Using TrainingPlanner. A post's section is its `
   the sitemap's. They were on `drew0ps.github.io/ios_diet_app_hosted`, whose pages now forward here. The
   policy's words are the app's `DietApp/Resources/PrivacyPolicy.md`: change both together.
 
+## LandlordApp
+
+`landlordapp/` is LandlordApp's page (the app repository is `../ios_landlord_app`), with its privacy policy
+and support page, on this site's stylesheet with `landlordapp.css` for its own mark.
+
+- **In German, for Switzerland:** `landlordapp/de/` (trainingplanner.pro/landlordapp/de/, `lang="de-CH"`,
+  Swiss spelling) leads with a free calculator for the yearly Heiz- und Nebenkostenabrechnung, then says what
+  the app does. The two pages name each other with `hreflang` links and a link in the footer.
+- **The calculator** is `landlordapp/de/nebenkosten.js`, styled by `nebenkosten.css`: plain JavaScript,
+  nothing stored and nothing sent. Its rules are the app's own (whole Rappen rounded half up, keys, a
+  tenant's change by days and heating by the mietrechtspraxis month table), and the comment on top of the
+  file states them: change them only together with the app. `node scripts/test-nebenkosten.js` checks the
+  arithmetic against cases worked out by hand (`--list` prints each case). Printing the page prints the
+  statement alone. `?beispiel` on the address fills in the example, for pictures.
+- **Sign-up:** the beta's public TestFlight link goes into `data-testflight` on the page's `<body>`, the
+  one place it is kept. While it is empty the button stays hidden and the page says the beta starts soon.
+- **Legal notes:** the list under "Rechtliche Hinweise und Quellen" names its sources and its date. Claim
+  nothing there that has no source.
+- **Pictures:** `landlordapp/de/screenshots/` has its own copies under the English page's file names, for
+  German captures from the app.
+
 ## Preview locally
 
 ```sh

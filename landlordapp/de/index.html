@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebenkostenabrechnung Schweiz: kostenloser Rechner | LandlordApp</title>
+<meta name="description" content="Kostenloser Rechner für die Heiz- und Nebenkostenabrechnung in der Schweiz: Verteilschlüssel, Mieterwechsel, Akonto und Saldo, direkt im Browser. Dazu LandlordApp fürs iPhone: Mieten, Belege und Mietverhältnisse in Ihrer eigenen iCloud.">
+<link rel="canonical" href="https://trainingplanner.pro/landlordapp/de/">
+<link rel="alternate" hreflang="en" href="https://trainingplanner.pro/landlordapp/">
+<link rel="alternate" hreflang="de-CH" href="https://trainingplanner.pro/landlordapp/de/">
+<link rel="alternate" hreflang="x-default" href="https://trainingplanner.pro/landlordapp/">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F5F6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#222831">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:url" content="https://trainingplanner.pro/landlordapp/de/">
+<meta property="og:site_name" content="LandlordApp">
+<meta property="og:title" content="Nebenkostenabrechnung Schweiz: kostenloser Rechner">
+<meta property="og:description" content="Heiz- und Nebenkosten nach Schlüssel und Mietdauer verteilen, Akonto abziehen, Nachzahlung oder Guthaben sehen. Direkt im Browser, ohne Anmeldung.">
+<meta property="og:image" content="https://trainingplanner.pro/landlordapp/apple-touch-icon.png">
+<link rel="icon" href="../apple-touch-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../landlordapp.css">
+<link rel="stylesheet" href="nebenkosten.css">
+<script src="nebenkosten.js" defer></script>
+</head>
+<!-- The beta's public TestFlight link goes into data-testflight, the one place it is kept. While it
+     is empty the sign-up button stays hidden and the line beside it says the beta starts soon. -->
+<body data-testflight="">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="LandlordApp, Startseite">
+      <img class="app-mark" src="../apple-touch-icon.png" width="28" height="28" alt="">
+      LandlordApp
+    </a>
+    <nav class="topnav" aria-label="Seite">
+      <a href="#rechner">Rechner</a>
+      <a href="#funktionen">Funktionen</a>
+      <a href="#bilder">Bilder</a>
+      <a href="#fragen">Fragen</a>
+      <a class="secondary" href="#rechtliches">Rechtliches</a>
+      <a href="../" lang="en" hreflang="en">English</a>
+    </nav>
+    <a class="btn btn-primary" href="#rechner">Zum Rechner</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <img class="app-mark app-mark-hero" src="../apple-touch-icon.png" width="88" height="88" alt="">
+        <p class="eyebrow">Für private Vermieterinnen und Vermieter in der Schweiz</p>
+        <h1>Nebenkosten abrechnen, <span class="progress">auf den Rappen genau.</span></h1>
+        <p class="lede">Sie vermieten privat eine Wohnung oder ein Haus? Der kostenlose Rechner auf dieser Seite verteilt Heiz- und Nebenkosten nach Schlüssel und Mietdauer, zieht die Akontozahlungen ab und zeigt Nachzahlung oder Guthaben. LandlordApp führt daneben Mieten, Belege und Mietverhältnisse auf dem iPhone, in Ihrer eigenen iCloud.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#rechner">Nebenkosten berechnen</a>
+          <a class="btn btn-ghost" href="#funktionen">Die App ansehen</a>
+        </div>
+        <ul class="trust" aria-label="Gut zu wissen">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Ohne Anmeldung</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Rechnet nur in Ihrem Browser</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Kein Tracking, keine Werbung</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <div class="phone phone-main">
+          <img src="screenshots/01-properties.png" width="640" height="1390" fetchpriority="high"
+            alt="Der Tab mit den Mietobjekten: Miete und Rechnungen dieses Monats und eine Karte pro Objekt">
+        </div>
+        <div class="phone phone-back" aria-hidden="true">
+          <img src="screenshots/02-month.png" width="640" height="1390" loading="lazy" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rechner" class="section rechner" aria-labelledby="rechner-title">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Kostenloser Rechner</p>
+        <h2 id="rechner-title">Nebenkostenabrechnung berechnen</h2>
+        <p>Für eine Wohnung und ein Mietverhältnis: Kosten erfassen, Schlüssel und Mietdauer wählen, Akontozahlungen abziehen. Der Rechner läuft vollständig in Ihrem Browser. Es wird nichts gespeichert und nichts übertragen.</p>
+      </div>
+
+      <noscript><p class="calc-foot">Der Rechner braucht JavaScript. Bitte schalten Sie es für diese Seite ein.</p></noscript>
+
+      <div class="calc">
+        <form class="calc-form" id="nk-form" novalidate>
+
+          <fieldset>
+            <legend>Abrechnungsperiode</legend>
+            <div class="chip-row">
+              <button type="button" class="chip" data-period="midyear">Juli bis Juni</button>
+              <button type="button" class="chip" data-period="calendar">Kalenderjahr</button>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="nk-start">Erster Tag</label>
+                <input type="date" id="nk-start">
+              </div>
+              <div class="field">
+                <label for="nk-end">Letzter Tag</label>
+                <input type="date" id="nk-end">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Mietdauer in dieser Periode <span>Leer lassen, wenn das Mietverhältnis die ganze Periode dauert. Bei einem Wechsel wird nach Tagen aufgeteilt, die Heizung nach der Monatstabelle.</span></legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="nk-movein">Einzug am</label>
+                <input type="date" id="nk-movein">
+              </div>
+              <div class="field">
+                <label for="nk-moveout">Auszug am (letzter Tag)</label>
+                <input type="date" id="nk-moveout">
+              </div>
+            </div>
+            <div class="chip-row after">
+              <button type="button" class="chip" id="nk-whole-period">Ganze Periode</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Kostenpositionen <span>Nur was im Mietvertrag als Nebenkosten vereinbart ist. Zeilen ohne Betrag zählen nicht.</span></legend>
+            <div class="nk-lines" id="nk-lines"></div>
+            <div class="chip-row last">
+              <button type="button" class="chip" id="nk-add">+ Position hinzufügen</button>
+              <button type="button" class="chip" id="nk-example">Beispiel einsetzen</button>
+            </div>
+            <datalist id="nk-presets">
+              <option value="Heizung">
+              <option value="Warmwasser">
+              <option value="Wasser und Abwasser">
+              <option value="Hauswartung">
+              <option value="Treppenhausreinigung">
+              <option value="Allgemeinstrom">
+              <option value="Lift">
+              <option value="Gartenpflege">
+              <option value="Kehricht">
+              <option value="Kabel-TV">
+            </datalist>
+          </fieldset>
+
+          <fieldset>
+            <legend>Verwaltungshonorar</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="nk-fee">In Prozent der Positionen</label>
+                <input type="text" inputmode="decimal" autocomplete="off" id="nk-fee" value="0">
+              </div>
+              <p class="hint">Nur geschuldet, wenn es im Mietvertrag vereinbart ist. Üblich sind 3 bis 5 Prozent.</p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Akontozahlungen</legend>
+            <div class="radio-row">
+              <label class="check"><input type="radio" name="nk-advance-mode" id="nk-advance-mode-monthly" checked> Monatliches Akonto</label>
+              <label class="check"><input type="radio" name="nk-advance-mode" id="nk-advance-mode-total"> Total der Zahlungen</label>
+            </div>
+            <div class="field-row" id="nk-advance-monthly-fields">
+              <div class="field">
+                <label for="nk-monthly">Akonto pro Monat in CHF</label>
+                <input type="text" inputmode="decimal" autocomplete="off" id="nk-monthly" placeholder="0.00">
+              </div>
+              <div class="field">
+                <label for="nk-months">Bezahlte Monate</label>
+                <input type="text" inputmode="decimal" autocomplete="off" id="nk-months">
+              </div>
+            </div>
+            <div class="field-row" id="nk-advance-total-fields" hidden>
+              <div class="field">
+                <label for="nk-advance-total">Geleistete Akontozahlungen in CHF</label>
+                <input type="text" inputmode="decimal" autocomplete="off" id="nk-advance-total" placeholder="0.00">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Für den Ausdruck <span>Freiwillig. Erscheint oben auf der Abrechnung.</span></legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="nk-party-landlord">Vermieterin oder Vermieter</label>
+                <input type="text" autocomplete="off" id="nk-party-landlord">
+              </div>
+              <div class="field">
+                <label for="nk-party-tenant">Mieterin oder Mieter</label>
+                <input type="text" autocomplete="off" id="nk-party-tenant">
+              </div>
+            </div>
+            <div class="field below">
+              <label for="nk-party-object">Mietobjekt</label>
+              <input type="text" autocomplete="off" id="nk-party-object">
+            </div>
+          </fieldset>
+
+        </form>
+
+        <div class="calc-result" aria-live="polite">
+          <h3>Ihre Abrechnung</h3>
+          <p class="waiting" id="nk-waiting">Geben Sie bei mindestens einer Kostenposition einen Betrag ein, dann erscheint hier die Abrechnung.</p>
+
+          <div id="nk-sheet" hidden>
+            <p class="balance">
+              <span class="kind" id="nk-out-kind"></span>
+              <span class="amount" id="nk-out-balance"></span>
+              <span class="explained" id="nk-out-explained"></span>
+            </p>
+
+            <div class="sheet">
+              <h4>Heiz- und Nebenkostenabrechnung</h4>
+              <dl>
+                <div><dt>Vermieterin/Vermieter</dt><dd id="nk-out-landlord"></dd></div>
+                <div><dt>Mieterin/Mieter</dt><dd id="nk-out-tenant"></dd></div>
+                <div><dt>Mietobjekt</dt><dd id="nk-out-object"></dd></div>
+                <div><dt>Abrechnungsperiode</dt><dd id="nk-out-period"></dd></div>
+                <div><dt>Mietdauer</dt><dd id="nk-out-tenancy"></dd></div>
+              </dl>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Position</th>
+                      <th scope="col" class="num">Gesamtkosten</th>
+                      <th scope="col">Schlüssel</th>
+                      <th scope="col" class="num">Anteil Wohnung</th>
+                      <th scope="col">Mietdauer</th>
+                      <th scope="col" class="num">Anteil Mieterschaft</th>
+                    </tr>
+                  </thead>
+                  <tbody id="nk-out-lines"></tbody>
+                  <tfoot id="nk-out-totals"></tfoot>
+                </table>
+              </div>
+              <ul class="notes">
+                <li>Alle Beträge in CHF, auf den Rappen gerundet.</li>
+                <li id="nk-out-uncovered" hidden></li>
+                <li id="nk-out-due" hidden>Die Nachzahlung ist innert 30 Tagen zahlbar.</li>
+                <li>Die Belege können nach Vereinbarung eingesehen werden.</li>
+              </ul>
+              <p class="signature">Ort und Datum: ______________________________&emsp;Unterschrift: ______________________________</p>
+            </div>
+
+            <div class="sheet-actions">
+              <button type="button" class="btn btn-primary" id="nk-print">Drucken oder als PDF sichern</button>
+              <p class="hint">Gedruckt wird nur die Abrechnung, ohne diese Seite.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="calc-foot">Wovon der Rechner ausgeht und worauf er sich stützt: <a href="#rechtliches">Rechtliche Hinweise und Quellen</a>.</p>
+    </div>
+
+    <template id="nk-line-template">
+      <div class="nk-line">
+        <div class="line-head">
+          <div class="field">
+            <label data-for="label">Bezeichnung</label>
+            <input class="nk-label" data-id="label" type="text" list="nk-presets" autocomplete="off">
+          </div>
+          <div class="field">
+            <label data-for="total">Gesamtkosten CHF</label>
+            <input class="nk-total" data-id="total" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00">
+          </div>
+          <button type="button" class="nk-remove" aria-label="Position entfernen">&times;</button>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label data-for="share-kind">Anteil der Wohnung</label>
+            <select class="nk-share-kind" data-id="share-kind">
+              <option value="whole">Ganzer Betrag</option>
+              <option value="part">Nach Schlüssel</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-for="split">Bei Mieterwechsel</label>
+            <select class="nk-split" data-id="split">
+              <option value="days">Nach Tagen</option>
+              <option value="table">Nach Heiztabelle</option>
+            </select>
+          </div>
+        </div>
+        <div class="field nk-share-fields" hidden>
+          <span class="label">Schlüssel: Anteil der Wohnung am Ganzen</span>
+          <div class="share-grid">
+            <input class="nk-part" type="text" inputmode="decimal" autocomplete="off" aria-label="Anteil der Wohnung" placeholder="78">
+            <span class="of">von</span>
+            <input class="nk-whole" type="text" inputmode="decimal" autocomplete="off" aria-label="Das Ganze, alle Wohnungen zusammen" placeholder="412">
+            <select class="nk-unit" aria-label="Einheit">
+              <option value="m2">m²</option>
+              <option value="zimmer">Zimmer</option>
+              <option value="wohnungen">Wohnungen</option>
+              <option value="personen">Personen</option>
+              <option value="wertquote">Wertquote</option>
+              <option value="verbrauch">Verbrauch</option>
+            </select>
+          </div>
+        </div>
+        <div class="nk-hotwater-field" hidden>
+          <label class="check"><input type="checkbox" class="nk-hotwater"> Anlage mit Warmwasseraufbereitung</label>
+        </div>
+      </div>
+    </template>
+  </section>
+
+  <section class="facts" aria-label="LandlordApp auf einen Blick">
+    <div class="wrap">
+      <ul>
+        <li><strong>Nach Monaten</strong><span>Eine Seite pro Objekt und Monat: Miete, Rechnungen, was versandt wurde</span></li>
+        <li><strong>Jede Datei</strong><span>Scans, Fotos, PDFs, was immer Mail oder Dateien übergeben</span></li>
+        <li><strong>Ohne Portal</strong><span>Rechnungen gehen per E-Mail, Nachrichten, WhatsApp oder jede andere App hinaus</span></li>
+        <li><strong>Ihre iCloud</strong><span>Auf all Ihren Geräten; kein Konto, kein Server von uns</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="funktionen" class="section">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">LandlordApp fürs iPhone</p>
+        <h2>Der Vermieterordner, weg vom Küchentisch.</h2>
+        <p>Mieten, Belege und Mietverhältnisse an einem Ort, und die Nebenkostenabrechnung gleich dazu.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h3M15 17h1"/></svg></span>
+          <h3>Nebenkostenabrechnung als PDF</h3>
+          <p>Die jährliche Heiz- und Nebenkostenabrechnung in der App: die Kosten nach Schlüssel verteilt, die Akontozahlungen abgezogen, als PDF für die Mieterschaft.</p>
+          <span class="tag">Für die Schweiz</span>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span>
+          <h3>Mietzins und Referenzzinssatz</h3>
+          <p>Die App rechnet aus, welche Anpassung des Mietzinses nach dem hypothekarischen Referenzzinssatz zulässig ist, und bereitet die Zahlen für das amtliche Formular Ihres Kantons vor. Das Formular selbst ersetzt sie nicht.</p>
+          <span class="tag">Für die Schweiz</span>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
+          <h3>Auf Deutsch</h3>
+          <p>Die ganze App gibt es auf Deutsch, in Schweizer Schreibweise.</p>
+          <span class="tag">Für die Schweiz</span>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></span>
+          <h3>Jedes Mietobjekt auf einen Blick</h3>
+          <p>Eine Karte pro Objekt mit der Mieterschaft, ob die Miete dieses Monats eingegangen ist und welche Rechnungen abgelegt und noch zu versenden sind.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <h3>Miete, Monat für Monat</h3>
+          <p>Beim Erfassen einer Zahlung ist der offene Betrag schon eingesetzt. Mietzinsänderungen gelten ab einem bestimmten Monat, und jeder Monat zeigt, ob die Miete eingegangen ist.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+          <h3>Rechnungen ablegen, wie sie kommen</h3>
+          <p>Einen Brief mit der Kamera scannen, ein Foto oder eine Datei wählen oder ein PDF direkt aus Mail teilen. Alles kommt unter sein Objekt und seinen Monat.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></span>
+          <h3>An die Mieterschaft gesendet</h3>
+          <p>Die Nachricht ist schon geschrieben, mit den Rechnungen, ihrem Total und Ihren Zahlungsangaben. Sie geht per Mail, Nachrichten, WhatsApp oder jede andere App hinaus, und später sehen Sie, was wann verschickt wurde.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M17 11a3 3 0 100-6M22 21a6 6 0 00-4-5.7"/></svg></span>
+          <h3>Mietverhältnisse und Mieterschaft</h3>
+          <p>Daten, Mietzins, Fälligkeitstag und Kaution, dazu alle Personen im Vertrag mit E-Mail, Telefon, WhatsApp, Messenger oder Telegram, jede mit einem Fingertipp erreichbar.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></span>
+          <h3>Verträge und Steuerunterlagen</h3>
+          <p>Der Mietvertrag bleibt bei seinem Mietverhältnis, die Steuerunterlagen bei ihrem Jahr und alles andere, was sich aufzubewahren lohnt, daneben. Alles ist durchsuchbar.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span>
+          <h3>Zur Steuerzeit alles beisammen</h3>
+          <p>Die Einnahmen eines Jahres pro Objekt, die Beträge auf den Steuerbelegen nach Kategorie und ein Archiv mit allem für Ihre Treuhänderin oder Ihren Treuhänder.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></span>
+          <h3>Eine Währung pro Objekt</h3>
+          <p>Eine Wohnung in der Schweiz und eine im Ausland behalten je ihre Währung. Summen stehen pro Währung, umgerechnet wird nie.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>
+          <h3>Ihre Daten bleiben bei Ihnen</h3>
+          <p>Alles liegt auf Ihren Geräten und in Ihrer eigenen iCloud. Kein Konto bei uns, keine Werbung, kein Tracking.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="bilder" class="section gallery" aria-labelledby="bilder-title">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Bilder</p>
+        <h2 id="bilder-title">Direkt aus der App</h2>
+        <p>Seitwärts blättern. Hier in Dunkel; die App folgt dem Erscheinungsbild Ihres Geräts, mit hellen und dunklen Designs.</p>
+      </div>
+    </div>
+    <ul class="strip">
+      <li>
+        <div class="phone">
+          <img src="screenshots/01-properties.png" width="640" height="1390" loading="lazy"
+            alt="Der Tab mit den Mietobjekten: Miete und Rechnungen dieses Monats und eine Karte pro Objekt">
+        </div>
+      </li>
+      <li>
+        <div class="phone">
+          <img src="screenshots/02-month.png" width="640" height="1390" loading="lazy"
+            alt="Der Monat eines Objekts: die bezahlte Miete und die Rechnungen mit ihren Beträgen">
+        </div>
+      </li>
+      <li>
+        <div class="phone">
+          <img src="screenshots/03-send.png" width="640" height="1390" loading="lazy"
+            alt="Die Rechnungen eines Monats versenden: die Mieterschaft, die Dokumente und die Nachricht, bereit für Mail oder Nachrichten">
+        </div>
+      </li>
+      <li>
+        <div class="phone">
+          <img src="screenshots/04-tax-year.png" width="640" height="1390" loading="lazy"
+            alt="Ein Steuerjahr: die Einnahmen pro Objekt und die Beträge auf den Steuerbelegen">
+        </div>
+      </li>
+      <li>
+        <div class="phone">
+          <img src="screenshots/05-documents.png" width="640" height="1390" loading="lazy"
+            alt="Der Tab mit den Dokumenten: die Rechnungen nach Monat, jede mit ihrem Betrag und ob sie versandt wurde">
+        </div>
+      </li>
+      <li>
+        <div class="phone">
+          <img src="screenshots/06-lease.png" width="640" height="1390" loading="lazy"
+            alt="Ein Mietverhältnis: die Personen im Vertrag, die Daten, der Fälligkeitstag, die Kaution und der Mietzins">
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="fragen" class="section">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Fragen</p>
+        <h2>Gut zu wissen</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Speichert der Rechner meine Eingaben?</summary>
+          <p>Nein. Er rechnet nur in Ihrem Browser; es wird nichts gespeichert und nichts übertragen. Wenn Sie die Seite schliessen oder neu laden, sind die Eingaben weg. Die fertige Abrechnung sichern Sie über «Drucken oder als PDF sichern».</p>
+        </details>
+        <details>
+          <summary>Braucht meine Mieterschaft die App?</summary>
+          <p>Nein. Sie erhält die Rechnungen als gewöhnliche E-Mail oder Nachricht mit den Dateien im Anhang, in dem, was sie ohnehin benutzt. Es gibt keine App für die Mieterschaft, kein Portal und kein Login.</p>
+        </details>
+        <details>
+          <summary>Wo liegen meine Daten in der App?</summary>
+          <p>Auf Ihren Geräten und in Ihrer eigenen privaten iCloud-Datenbank, die sie zwischen den Geräten abgleicht. Es gibt kein Konto bei uns und keinen Server von uns, und niemand sonst kann sie lesen. Ohne iCloud bleiben sie auf dem Gerät.</p>
+        </details>
+        <details>
+          <summary>Ersetzt die App das amtliche Formular für eine Mietzinserhöhung?</summary>
+          <p>Nein. Sie rechnet aus, welche Anpassung nach dem Referenzzinssatz zulässig ist, und bereitet die Zahlen für das amtliche Formular Ihres Kantons vor. Das Formular selbst ersetzt sie nicht.</p>
+        </details>
+        <details>
+          <summary>Kann ich Rechnungen über WhatsApp oder Messenger senden?</summary>
+          <p>Ja, über das Teilen-Menü: Es übergibt die Dateien und die Nachricht, und Sie wählen dort den Chat. Wo eine App den Text weglässt, lässt sich die Nachricht kopieren und einfügen. Mail und Nachrichten erhalten die Dateien direkt im Anhang, und der WhatsApp-, Messenger- oder Telegram-Chat einer Person öffnet sich aus ihren Angaben mit einem Fingertipp.</p>
+        </details>
+        <details>
+          <summary>Macht die App meine Steuererklärung?</summary>
+          <p>Nein. Sie zählt die erfassten Mieten und die Beträge auf den Dokumenten zusammen, die Sie für die Steuern markiert haben, nach Objekt und Kategorie, und exportiert das Jahr mit allen Dateien für Sie oder Ihre Treuhänderin, Ihren Treuhänder. Steuern berechnet sie nicht.</p>
+        </details>
+        <details>
+          <summary>Ich vermiete in mehr als einem Land.</summary>
+          <p>Jedes Objekt hat seine eigene Währung: Eine Wohnung in Zürich und eine in Budapest behalten je ihre. Summen stehen pro Währung, umgerechnet wird nie.</p>
+        </details>
+        <details>
+          <summary>Bekomme ich alles wieder heraus?</summary>
+          <p>Ja. In den Einstellungen lässt sich alles exportieren: ein Archiv mit Ihren Einträgen als Tabellen und allen Dateien, zum Aufbewahren, wo Sie möchten.</p>
+        </details>
+        <details>
+          <summary>Auf welchen Geräten läuft die App?</summary>
+          <p>Auf jedem iPhone oder iPad mit iOS 26 oder neuer.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="beta" class="section closing">
+    <div class="wrap">
+      <div class="panel reveal">
+        <img class="app-mark app-mark-hero" src="../apple-touch-icon.png" width="88" height="88" alt="">
+        <h2>Die App vor dem Start ausprobieren.</h2>
+        <p>LandlordApp ist noch nicht im App Store. Die Beta läuft über TestFlight, Apples App für Vorabversionen.</p>
+        <div class="cta-row" data-beta-button hidden>
+          <a class="btn btn-primary" href="#beta">Beta über TestFlight testen</a>
+        </div>
+        <p class="soon-line" data-beta-soon>Die Beta startet in Kürze.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rechtliches" class="section" aria-labelledby="rechtliches-title">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Rechtliches</p>
+        <h2 id="rechtliches-title">Rechtliche Hinweise und Quellen</h2>
+      </div>
+      <div class="sources">
+        <ul>
+          <li>Nebenkosten sind nur geschuldet, wenn sie im Mietvertrag besonders vereinbart sind (<a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_257_a">Art. 257a OR</a>).</li>
+          <li>Wer Akontozahlungen erhebt, rechnet mindestens einmal im Jahr ab (<a href="https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_4">Art. 4 VMWG</a>).</li>
+          <li>Die Mieterschaft darf die Belege einsehen (<a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_257_b">Art. 257b OR</a>, <a href="https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_8">Art. 8 VMWG</a>).</li>
+          <li>Reparatur und Erneuerung der Anlagen sowie deren Verzinsung und Abschreibung sind nicht anrechenbar (<a href="https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_6">Art. 6 VMWG</a>).</li>
+          <li>Eine Pauschale richtet sich nach dem Durchschnitt dreier Jahre; abgerechnet wird sie nicht (<a href="https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_4">Art. 4 VMWG</a>).</li>
+          <li>Der Anteil leerstehender Wohnungen bleibt bei der Vermieterin oder dem Vermieter. Der Rechner weist ihn deshalb getrennt aus.</li>
+          <li>Eine Nachzahlung ist innert einer Frist von mindestens 30 Tagen zahlbar (<a href="https://www.hev-zuerich.ch/hubfs/Downloads-Website/Fragen%20und%20Antworten%20Nebenkosten%202023%20Eigent%C3%BCmer_20230814.pdf">HEV Zürich, «Nebenkosten – wie wird korrekt abgerechnet»</a>, Stand August 2023).</li>
+          <li>Bei einem Mieterwechsel verteilt der Rechner die Heizkosten nach der Monatstabelle der mietrechtspraxis/mp, <a href="https://www.mietrecht.ch/fileadmin/files/Heiz_Nebenkosten/Verteilung_Heizkosten_Mieterwechsel.pdf">«Verteilung der Heizkosten bei Mieterwechsel im Laufe der Abrechnungsperiode»</a>.</li>
+        </ul>
+
+        <h3>So rechnet der Rechner</h3>
+        <ul>
+          <li>Alle Beträge in ganzen Rappen, ab einem halben Rappen aufgerundet. Auf fünf Rappen wird nicht gerundet.</li>
+          <li>Die Abrechnungsperiode zählt vom ersten bis zum letzten Tag, beide eingeschlossen.</li>
+          <li>Anteil der Wohnung: der ganze Betrag oder Gesamtkosten mal Anteil, geteilt durch das Ganze.</li>
+          <li>Mietdauer: Tage der Mietdauer geteilt durch Tage der Periode. Heizkosten folgen der Monatstabelle; ein angebrochener Monat zählt nach seinen Tagen.</li>
+          <li>Was die Mietdauer nicht deckt, bleibt bei der Vermieterin oder dem Vermieter.</li>
+          <li>Das Verwaltungshonorar ist ein Prozentsatz der Positionen der Mieterschaft. Der Saldo ist das Total abzüglich der Akontozahlungen.</li>
+        </ul>
+
+        <h3 id="monatstabelle">Die Monatstabelle</h3>
+        <p class="table-note">Anteil jedes Monats an den Heizkosten eines Jahres, in Prozent (mietrechtspraxis/mp).</p>
+        <div class="table-scroll">
+          <table class="month-table" aria-labelledby="monatstabelle">
+            <thead>
+              <tr>
+                <th scope="col">Heizanlage</th>
+                <th scope="col">Jan.</th><th scope="col">Feb.</th><th scope="col">März</th><th scope="col">April</th>
+                <th scope="col">Mai</th><th scope="col">Juni</th><th scope="col">Juli</th><th scope="col">Aug.</th>
+                <th scope="col">Sep.</th><th scope="col">Okt.</th><th scope="col">Nov.</th><th scope="col">Dez.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">ohne Warmwasser</th>
+                <td>17.5</td><td>14.5</td><td>13.5</td><td>9.5</td><td>3.5</td><td>0</td><td>0</td><td>0</td>
+                <td>1.0</td><td>10.0</td><td>13.5</td><td>17.0</td>
+              </tr>
+              <tr>
+                <th scope="row">mit Warmwasser</th>
+                <td>13.6</td><td>12.1</td><td>11.5</td><td>9.3</td><td>5.6</td><td>3.7</td><td>3.7</td><td>3.6</td>
+                <td>3.7</td><td>9.5</td><td>10.7</td><td>13.0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="disclaimer"><strong>Keine Rechtsberatung.</strong> Der Rechner und diese Hinweise ersetzen keine Rechtsberatung. Massgebend sind Ihr Mietvertrag und das Gesetz; im Zweifel hilft eine Fachperson oder die Schlichtungsbehörde Ihres Kantons. Stand der Hinweise: 16. Dezember 2026.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Seite, Datenschutz und Bedingungen">
+      <a href="../privacy.html" hreflang="en">Datenschutz (englisch)</a>
+      <a href="../support.html" hreflang="en">Support (englisch)</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" hreflang="en">Nutzungsbedingungen (englisch)</a>
+      <a href="../" lang="en" hreflang="en">English</a>
+    </nav>
+    <p>&copy; 2026 Adam Marton</p>
+    <p class="legal">LandlordApp führt die Unterlagen Ihrer Vermietungen. Die App und der Rechner sind keine Rechts- oder Steuerberatung. Apple, iPhone, iPad, iCloud, TestFlight und App Store sind Marken von Apple Inc.</p>
+  </div>
+</footer>
+
+</body>
+</html>

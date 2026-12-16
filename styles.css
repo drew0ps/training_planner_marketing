@@ -1158,6 +1158,11 @@ p + p {
     grid-template-columns: 1fr 1.15fr;
     align-items: start;
   }
+
+  /* The Trainer plan under the two: all of Pro, so it spans both */
+  .tier-trainer {
+    grid-column: 1 / -1;
+  }
 }
 
 .plans {
@@ -1223,6 +1228,22 @@ p + p {
 @media (min-width: 40rem) {
   .plans {
     grid-template-columns: 1fr 1fr;
+  }
+
+  /* Three plans: Pro's two side by side, the Trainer plan under them */
+  .plans-three .plan-trainer {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 60rem) {
+  .plans-three {
+    max-width: 60rem;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .plans-three .plan-trainer {
+    grid-column: auto;
   }
 }
 

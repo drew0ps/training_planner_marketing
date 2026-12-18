@@ -5,16 +5,412 @@
   <link href="https://trainingplanner.pro/blog/"/>
   <link rel="self" href="https://trainingplanner.pro/blog/feed.xml"/>
   <id>https://trainingplanner.pro/blog/</id>
-  <updated>2026-12-15T08:00:00Z</updated>
+  <updated>2026-12-18T08:00:00Z</updated>
   <author><name>Adam Marton</name></author>
   <entry>
-    <title>Linear progression: add weight every time you get all your reps</title>
-    <link href="https://trainingplanner.pro/blog/linear-progression.html"/>
-    <id>https://trainingplanner.pro/blog/linear-progression.html</id>
+    <title>Machine Full Body: first steps in the gym</title>
+    <link href="https://trainingplanner.pro/blog/machine-full-body.html"/>
+    <id>https://trainingplanner.pro/blog/machine-full-body.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>One full-body session of machines and cables, three times a week: leg press, chest press, pulldown, row, shoulder press, leg curl and cable crunch. Easy to learn, safe to push, quick to progress. How Machine Full Body works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Pyramid Upper · Lower: main lifts in pyramids, four days a week</title>
+    <link href="https://trainingplanner.pro/blog/pyramid-upper-lower.html"/>
+    <id>https://trainingplanner.pro/blog/pyramid-upper-lower.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Four upper and lower workouts whose main lifts are pyramids: every set heavier with fewer reps, 12, 10, 8, 6. Accessories in supersets. How Pyramid Upper · Lower works, how each step of the pyramid moves up, and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Push · Pull · Legs ×2: six days, a heavy and a volume version of each</title>
+    <link href="https://trainingplanner.pro/blog/push-pull-legs-twice-a-week.html"/>
+    <id>https://trainingplanner.pro/blog/push-pull-legs-twice-a-week.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Six sessions a week: heavy push, pull and legs days, then volume days that finish with drop sets, rest-pause and myo-reps. Every muscle trained twice, at high volume. How Push · Pull · Legs ×2 works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Periodization explained: planning how training changes over time</title>
+    <link href="https://trainingplanner.pro/blog/periodization.html"/>
+    <id>https://trainingplanner.pro/blog/periodization.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Periodization plans how sets, reps and loads change from cycle to cycle and phase to phase. The six models in TrainingPlanner (linear, reverse linear, block, daily and weekly undulating, pendulum), what each writes into a program, and how to apply one or let the app choose.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Warm-up sets: ramping up to your first heavy set</title>
+    <link href="https://trainingplanner.pro/blog/warm-up-sets.html"/>
+    <id>https://trainingplanner.pro/blog/warm-up-sets.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>A few lighter sets of the same exercise prepare the muscles, the joints and the movement for your first heavy set. How to ramp up, how many sets and reps, and how TrainingPlanner works out the ramp and the plates for you.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Your one-rep max, and training at a percentage of it</title>
+    <link href="https://trainingplanner.pro/blog/one-rep-max-and-percentages.html"/>
+    <id>https://trainingplanner.pro/blog/one-rep-max-and-percentages.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>What a one-rep max is, how to estimate yours without testing it, how many reps go with which percentage, what a training max is, and how TrainingPlanner turns your maxes into every set's weight.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Power &amp; Hypertrophy: heavy compounds and body-part volume in one week</title>
+    <link href="https://trainingplanner.pro/blog/power-and-hypertrophy.html"/>
+    <id>https://trainingplanner.pro/blog/power-and-hypertrophy.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Powerbuilding in five days: two power days of heavy compound lifts for 3 to 5 reps, and three hypertrophy days by body part for 8 to 20 reps, finishing with drop sets, rest-pause and myo-reps. How Power &amp; Hypertrophy works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Conditioning Circuits: three exercises back to back, little rest</title>
+    <link href="https://trainingplanner.pro/blog/conditioning-circuits.html"/>
+    <id>https://trainingplanner.pro/blog/conditioning-circuits.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Three workouts of circuits: three exercises back to back with little rest, then a short break before the next round. Higher reps for muscular endurance and conditioning, with some strength too. How Conditioning Circuits works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Kettlebell Full Body: strength and conditioning with one or two bells</title>
+    <link href="https://trainingplanner.pro/blog/kettlebell-full-body.html"/>
+    <id>https://trainingplanner.pro/blog/kettlebell-full-body.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Three full-body workouts with one or two kettlebells: swings, goblet and front squats, presses and rows one side at a time, cleans and get-ups. Kettlebells jump in 4 kg steps, so reps climb before the weight does. How Kettlebell Full Body works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Top sets and back-off sets</title>
+    <link href="https://trainingplanner.pro/blog/top-sets-and-back-off-sets.html"/>
+    <id>https://trainingplanner.pro/blog/top-sets-and-back-off-sets.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>One heavy set to push the strength, then a few lighter ones for the volume. How top sets and back-off sets work, how heavy each should be, how they progress, and how to plan them in TrainingPlanner.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>10×10 Volume: ten sets of ten, in supersets of opposing lifts</title>
+    <link href="https://trainingplanner.pro/blog/ten-by-ten-volume.html"/>
+    <id>https://trainingplanner.pro/blog/ten-by-ten-volume.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Ten sets of ten on one pair of opposing lifts per workout, done as a superset with short rests, then a few lighter sets. Chest and back, legs, then arms and shoulders. How the 10×10 Volume program works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Muscle recovery, and the three questions after every exercise</title>
+    <link href="https://trainingplanner.pro/blog/muscle-recovery-and-exercise-feedback.html"/>
+    <id>https://trainingplanner.pro/blog/muscle-recovery-and-exercise-feedback.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>How TrainingPlanner estimates each muscle's recovery from what you trained, learns how fast you bounce back, and asks after each exercise about the pump, the workload and soreness, so the next cycle gets the sets each exercise needs.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Bench Specialization: eight weeks for a bigger bench press</title>
+    <link href="https://trainingplanner.pro/blog/bench-specialization.html"/>
+    <id>https://trainingplanner.pro/blog/bench-specialization.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Eight weeks for the bench press, pressed three times a week: a heavy day with a top set and back-offs, a volume day with pauses, dips and incline work, and a close-grip day, while legs and back keep their strength on one day. How Bench Specialization works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Two-Day Full Body: strength and muscle on two days a week</title>
+    <link href="https://trainingplanner.pro/blog/two-day-full-body.html"/>
+    <id>https://trainingplanner.pro/blog/two-day-full-body.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Two full-body workouts a week, A and B, with a few days between them: a squat or deadlift, a press, a row or pulldown and a hinge, then a short arm and core superset. Enough volume to grow on two days. How Two-Day Full Body works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Bodyweight at Home: strength and muscle with no equipment</title>
+    <link href="https://trainingplanner.pro/blog/bodyweight-at-home.html"/>
+    <id>https://trainingplanner.pro/blog/bodyweight-at-home.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Three full-body workouts with nothing more than a pull-up bar and a chair: push-ups, rows under a table, split squats, pull-ups and more. Add reps until every set hits the top, then move to a harder variation. How Bodyweight at Home works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Lean Build: get leaner without losing strength</title>
+    <link href="https://trainingplanner.pro/blog/lean-build.html"/>
+    <id>https://trainingplanner.pro/blog/lean-build.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Five sessions to get leaner without losing strength: each of three days starts with one heavy lift, then supersets and three-exercise circuits with short rests; two more days are full circuits that keep the heart rate up. How Lean Build works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Readiness: let last night's sleep and heart data shape today's training</title>
+    <link href="https://trainingplanner.pro/blog/readiness-and-daily-adjustment.html"/>
+    <id>https://trainingplanner.pro/blog/readiness-and-daily-adjustment.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>How TrainingPlanner turns last night's heart rate variability, resting heart rate and sleep into a readiness score, weighs your training load against your usual week, and eases today's session when your body asks for it. With any watch, ring or band that writes to Apple Health.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Rep Range Waves: a heavy week, a moderate week, a high-rep week, a deload</title>
+    <link href="https://trainingplanner.pro/blog/rep-range-waves.html"/>
+    <id>https://trainingplanner.pro/blog/rep-range-waves.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Twelve weeks in four-week waves: a heavy week of 5–6 reps on the big lifts, a moderate week of 8–10, a high-rep week of 12–15 and a deload, then the next wave a little stronger. How Rep Range Waves works, week by week, and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Undulating periodization: daily (DUP) and weekly (WUP)</title>
+    <link href="https://trainingplanner.pro/blog/undulating-periodization.html"/>
+    <id>https://trainingplanner.pro/blog/undulating-periodization.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Undulating periodization changes the rep range often: within each week (daily undulating, DUP) or from one week to the next (weekly undulating, WUP). How both work, who they suit, the programs built on them, and how to apply them in TrainingPlanner.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Drop sets, rest-pause and myo-reps</title>
+    <link href="https://trainingplanner.pro/blog/drop-sets-rest-pause-and-myo-reps.html"/>
+    <id>https://trainingplanner.pro/blog/drop-sets-rest-pause-and-myo-reps.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Three ways to get more hard reps out of a set in less time: drop sets, rest-pause and myo-reps. How each works, when to use them, what they cost, and how to plan and log them in TrainingPlanner.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Pyramid sets: heavier with every set</title>
+    <link href="https://trainingplanner.pro/blog/pyramid-sets.html"/>
+    <id>https://trainingplanner.pro/blog/pyramid-sets.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>A pyramid adds weight and takes away reps with every set: 12, 10, 8, 6. How pyramids work, ascending and up-and-down, how they progress, and how to plan them in even steps or set by set in TrainingPlanner.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Effective sets: counting training volume the way muscles do</title>
+    <link href="https://trainingplanner.pro/blog/effective-sets-and-weekly-volume.html"/>
+    <id>https://trainingplanner.pro/blog/effective-sets-and-weekly-volume.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Kilograms lifted say little about how much a muscle was trained; hard sets say a lot. How TrainingPlanner counts effective sets by how close to failure each set was, the weekly range each muscle grows on, and where to see and set them.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Athletic Power: strength that turns into speed</title>
+    <link href="https://trainingplanner.pro/blog/athletic-power.html"/>
+    <id>https://trainingplanner.pro/blog/athletic-power.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Four sessions for sport: jumps and cleans before heavy squats, presses and pulls, then single-leg and core work. The first block builds strength in sets of 3–6; in the second, the main lifts drop to fast sets of 2–3 at the same weight. How Athletic Power works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Push · Pull · Legs · Upper · Lower: five days, every muscle twice</title>
+    <link href="https://trainingplanner.pro/blog/push-pull-legs-upper-lower.html"/>
+    <id>https://trainingplanner.pro/blog/push-pull-legs-upper-lower.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Five sessions a week: push, pull and legs, then an upper and a lower day, so every muscle is trained twice. Top and back-off sets on the main lifts, supersets for the rest, and double progression. How the hybrid works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Block periodization: accumulation, transmutation, realization</title>
+    <link href="https://trainingplanner.pro/blog/block-periodization.html"/>
+    <id>https://trainingplanner.pro/blog/block-periodization.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Block periodization trains one quality at a time in concentrated blocks that build on each other: volume, then heavier strength work, then a short peak. How the blocks work, who they suit, the programs built that way, and how to set it up in TrainingPlanner.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Max Effort &amp; Speed: heavy days, fast days, and lifts that rotate</title>
+    <link href="https://trainingplanner.pro/blog/max-effort-and-speed.html"/>
+    <id>https://trainingplanner.pro/blog/max-effort-and-speed.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Conjugate training in four days: a max-effort day for the lower and the upper body, working up to a heavy single or triple on a lift that changes every phase, and a speed day of fast sets at 50–60 % of your max. How Max Effort &amp; Speed works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Squat · Bench · Deadlift: a top triple by effort, then back-off sets</title>
+    <link href="https://trainingplanner.pro/blog/squat-bench-deadlift.html"/>
+    <id>https://trainingplanner.pro/blog/squat-bench-deadlift.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>One main lift a day, worked up to a triple at RPE 8 with back-off sets after it, and the weights moved by how hard the sets felt. Three days a week through volume, strength and peaking phases. How Squat · Bench · Deadlift works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>RPE and RIR: how hard was that set?</title>
+    <link href="https://trainingplanner.pro/blog/rpe-and-rir.html"/>
+    <id>https://trainingplanner.pro/blog/rpe-and-rir.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>RPE rates how hard a set felt; RIR counts the reps you had left. What the numbers mean, why logging effort is worth the tap, how effort-based progression and in-workout adjustments work, and how to use either scale in TrainingPlanner.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Full Body Undulating: heavy, medium and light days in every week</title>
+    <link href="https://trainingplanner.pro/blog/full-body-undulating.html"/>
+    <id>https://trainingplanner.pro/blog/full-body-undulating.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>The same main lifts three times a week at three different loads: a heavy day of 4–6 reps, a medium day of 8–10 and a light day of 12–15. Strength and size together, with lots of practice on each lift. How Full Body Undulating works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Golden Era Split: chest with back, shoulders with arms, legs, twice a week</title>
+    <link href="https://trainingplanner.pro/blog/golden-era-split.html"/>
+    <id>https://trainingplanner.pro/blog/golden-era-split.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>A classic six-day bodybuilding split done twice a week: chest with back, shoulders with arms, then legs. Opposing muscles are paired in supersets for a lot of work in little time, finishing with drop sets. How the Golden Era Split works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Arm Specialization: six weeks that put the arms first</title>
+    <link href="https://trainingplanner.pro/blog/arm-specialization.html"/>
+    <id>https://trainingplanner.pro/blog/arm-specialization.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Six weeks of biceps and triceps three times a week: heavy on one day, higher volume on another, a pump day with rest-pause on the third, while the rest of the body keeps its strength on less work. How Arm Specialization works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Strength Wave: four-week waves at set percentages of your max</title>
+    <link href="https://trainingplanner.pro/blog/strength-wave.html"/>
+    <id>https://trainingplanner.pro/blog/strength-wave.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>One main lift a day in four-week waves: sets of five, then three, then five, three and one, the last set for as many reps as you can, then a deload, with the max rising every wave. How Strength Wave works, week by week, and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Tiered Full Body: a heavy lift, a volume lift and a light one in every session</title>
+    <link href="https://trainingplanner.pro/blog/tiered-full-body.html"/>
+    <id>https://trainingplanner.pro/blog/tiered-full-body.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Four rotating full-body days, each with three tiers: a heavy main lift for sets of three with the last one as many reps as you can, a second lift for volume, and a light accessory for high reps. How Tiered Full Body works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Strength Peak: twelve weeks to a max attempt on squat, bench and deadlift</title>
+    <link href="https://trainingplanner.pro/blog/strength-peak.html"/>
+    <id>https://trainingplanner.pro/blog/strength-peak.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Twelve weeks to a max attempt on the squat, bench press and deadlift at set percentages of your one-rep max: a volume block of fives at 70–75 %, an intensity block of triples at 80–85 %, then a peak of doubles and singles at 88–95 %, with the accessories trimmed and a deload before you test. How Strength Peak works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Supersets and circuits: more work in less time</title>
+    <link href="https://trainingplanner.pro/blog/supersets-and-circuits.html"/>
+    <id>https://trainingplanner.pro/blog/supersets-and-circuits.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>A superset alternates the sets of two exercises and rests after each round; a circuit does the same with three or more. Which exercises pair well, how much time they save, and how to set them up on TrainingPlanner's board.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>High-Frequency Push · Pull: short, all-out sessions, six days a week</title>
+    <link href="https://trainingplanner.pro/blog/high-frequency-push-pull.html"/>
+    <id>https://trainingplanner.pro/blog/high-frequency-push-pull.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Six short sessions a week, push and pull in turn, for lifters who train without drugs and grow on frequency and effort rather than volume: four exercises a session, one all-out work set each after the warm-up. Heavy rest-pause, slow eccentrics and drop sets. How it works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Deloads: why the plan has easier weeks in it</title>
+    <link href="https://trainingplanner.pro/blog/deload-weeks.html"/>
+    <id>https://trainingplanner.pro/blog/deload-weeks.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>A deload is a planned easier cycle that lets the fatigue of hard training come down, so the fitness underneath can show. How deloads work, how TrainingPlanner plans them at the end of each phase, and how it spots the moment you need one you didn't plan.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Dumbbell Full Body: three workouts with dumbbells and a bench</title>
+    <link href="https://trainingplanner.pro/blog/dumbbell-full-body.html"/>
+    <id>https://trainingplanner.pro/blog/dumbbell-full-body.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Three full-body workouts for a pair of adjustable dumbbells and a bench, at home or in a busy gym. Work in a rep range and add weight once every set reaches the top of it. How Dumbbell Full Body works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Bodyweight Strength: weighted pull-ups, pistols and handstand push-ups</title>
+    <link href="https://trainingplanner.pro/blog/bodyweight-strength.html"/>
+    <id>https://trainingplanner.pro/blog/bodyweight-strength.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Three sessions for lifters who have outgrown push-ups and pull-ups: weighted pull-ups and dips, pistol and shrimp squats, handstand push-ups against a wall, Nordic curls and hard core work. Add reps, then weight or the harder variation. How Bodyweight Strength works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Full body, upper/lower or push/pull/legs: choosing a training split</title>
+    <link href="https://trainingplanner.pro/blog/choosing-a-training-split.html"/>
+    <id>https://trainingplanner.pro/blog/choosing-a-training-split.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>A split is how a week's training is divided between days. How full body, upper/lower, push/pull/legs and body-part splits compare, which fits two to six days a week, and how TrainingPlanner recommends one from a few questions.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Bro Split: one muscle group a day, five days a week</title>
+    <link href="https://trainingplanner.pro/blog/bro-split.html"/>
+    <id>https://trainingplanner.pro/blog/bro-split.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Chest, back, shoulders, legs and arms, one a day, five days on and two off, with high volume per muscle and double progression. How the Bro Split works, its strengths and its catch, and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Linear and reverse linear periodization</title>
+    <link href="https://trainingplanner.pro/blog/linear-and-reverse-linear-periodization.html"/>
+    <id>https://trainingplanner.pro/blog/linear-and-reverse-linear-periodization.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Linear periodization moves from higher reps at moderate loads to heavy, low-rep work, phase by phase, toward a peak. Reverse linear goes the other way. How both work, cycle by cycle, who they suit, and how to use them in TrainingPlanner.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Pendulum periodization: short swings between volume and intensity</title>
+    <link href="https://trainingplanner.pro/blog/pendulum-periodization.html"/>
+    <id>https://trainingplanner.pro/blog/pendulum-periodization.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Pendulum periodization alternates short volume and intensity phases, each swing a little heavier than the last, so neither quality fades while the program trends toward a peak. How it works cycle by cycle, who it's for, and how to set it up in TrainingPlanner.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Glutes &amp; Legs Focus: two lower-body days that put the glutes first</title>
+    <link href="https://trainingplanner.pro/blog/glutes-and-legs-focus.html"/>
+    <id>https://trainingplanner.pro/blog/glutes-and-legs-focus.html</id>
+    <published>2026-12-18T08:00:00Z</published>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <summary>Four sessions that put the glutes and legs first: a hinge day built on hip thrusts and Romanian deadlifts, a squat day built on squats and lunges, and two shorter upper-body days that keep the rest growing. How Glutes &amp; Legs Focus works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
+  </entry>
+  <entry>
+    <title>Push · Legs · Pull: three sessions and a rest day, around and around</title>
+    <link href="https://trainingplanner.pro/blog/push-legs-pull.html"/>
+    <id>https://trainingplanner.pro/blog/push-legs-pull.html</id>
     <published>2026-12-15T08:00:00Z</published>
     <updated>2026-12-15T08:00:00Z</updated>
-    <summary>The simplest progression there is: complete every rep and the weight goes up next time; miss and it stays. How linear progression works, how big the steps should be, when it stops working, and how to set it up in TrainingPlanner.</summary>
-    <category term="Training"/>
+    <summary>A push day, a leg day, a pull day and a rest day, repeating on its own rhythm: supersets, top and back-off sets, and double progression, in two phases with deloads. How Push · Legs · Pull works and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
   </entry>
   <entry>
     <title>Coaching: how a trainer and a client work together in TrainingPlanner</title>
@@ -26,12 +422,12 @@
     <category term="Guides"/>
   </entry>
   <entry>
-    <title>Push · Legs · Pull: three sessions and a rest day, around and around</title>
-    <link href="https://trainingplanner.pro/blog/push-legs-pull.html"/>
-    <id>https://trainingplanner.pro/blog/push-legs-pull.html</id>
+    <title>Full Body A/B: a first barbell program, every other day</title>
+    <link href="https://trainingplanner.pro/blog/full-body-a-b.html"/>
+    <id>https://trainingplanner.pro/blog/full-body-a-b.html</id>
     <published>2026-12-15T08:00:00Z</published>
     <updated>2026-12-15T08:00:00Z</updated>
-    <summary>A push day, a leg day, a pull day and a rest day, repeating on its own rhythm: supersets, top and back-off sets, and double progression, in two phases with deloads. How Push · Legs · Pull works and how to start it in TrainingPlanner.</summary>
+    <summary>Two full-body barbell workouts on alternate days, three sets of five on the squat, bench, press, row and deadlift, with a little more weight every time you get all your reps. How Full Body A/B works and how to start it in TrainingPlanner.</summary>
     <category term="Programs"/>
   </entry>
   <entry>
@@ -44,22 +440,13 @@
     <category term="Programs"/>
   </entry>
   <entry>
-    <title>Full Body A/B: a first barbell program, every other day</title>
-    <link href="https://trainingplanner.pro/blog/full-body-a-b.html"/>
-    <id>https://trainingplanner.pro/blog/full-body-a-b.html</id>
+    <title>Linear progression: add weight every time you get all your reps</title>
+    <link href="https://trainingplanner.pro/blog/linear-progression.html"/>
+    <id>https://trainingplanner.pro/blog/linear-progression.html</id>
     <published>2026-12-15T08:00:00Z</published>
     <updated>2026-12-15T08:00:00Z</updated>
-    <summary>Two full-body barbell workouts on alternate days, three sets of five on the squat, bench, press, row and deadlift, with a little more weight every time you get all your reps. How Full Body A/B works and how to start it in TrainingPlanner.</summary>
-    <category term="Programs"/>
-  </entry>
-  <entry>
-    <title>5×5 Strength: five sets of five on the big barbell lifts</title>
-    <link href="https://trainingplanner.pro/blog/five-by-five-strength.html"/>
-    <id>https://trainingplanner.pro/blog/five-by-five-strength.html</id>
-    <published>2026-12-01T08:00:00Z</published>
-    <updated>2026-12-01T08:00:00Z</updated>
-    <summary>Two barbell workouts that take turns three times a week, five sets of five on the squat every time, and a little more weight whenever you got every rep. How the 5×5 Strength program works, and how to start it in TrainingPlanner.</summary>
-    <category term="Programs"/>
+    <summary>The simplest progression there is: complete every rep and the weight goes up next time; miss and it stays. How linear progression works, how big the steps should be, when it stops working, and how to set it up in TrainingPlanner.</summary>
+    <category term="Training"/>
   </entry>
   <entry>
     <title>Microcycles, mesocycles and macrocycles: how a training plan is built</title>
@@ -71,13 +458,13 @@
     <category term="Training"/>
   </entry>
   <entry>
-    <title>Progressive overload: the one rule behind every program</title>
-    <link href="https://trainingplanner.pro/blog/progressive-overload.html"/>
-    <id>https://trainingplanner.pro/blog/progressive-overload.html</id>
-    <published>2026-11-21T08:00:00Z</published>
-    <updated>2026-11-21T08:00:00Z</updated>
-    <summary>Muscles and strength grow when training asks a little more of them than last time. What progressive overload is, the ways to add to it, how to tell it's working, and how TrainingPlanner keeps track of it set by set.</summary>
-    <category term="Training"/>
+    <title>5×5 Strength: five sets of five on the big barbell lifts</title>
+    <link href="https://trainingplanner.pro/blog/five-by-five-strength.html"/>
+    <id>https://trainingplanner.pro/blog/five-by-five-strength.html</id>
+    <published>2026-12-01T08:00:00Z</published>
+    <updated>2026-12-01T08:00:00Z</updated>
+    <summary>Two barbell workouts that take turns three times a week, five sets of five on the squat every time, and a little more weight whenever you got every rep. How the 5×5 Strength program works, and how to start it in TrainingPlanner.</summary>
+    <category term="Programs"/>
   </entry>
   <entry>
     <title>Double progression: add reps, then weight</title>
@@ -86,6 +473,15 @@
     <published>2026-11-21T08:00:00Z</published>
     <updated>2026-11-21T08:00:00Z</updated>
     <summary>Work in a rep range, add reps at the same weight until every set reaches the top, then add weight and start again at the bottom. How double progression works, why it suits muscle growth and dumbbells, and how to set it up in TrainingPlanner.</summary>
+    <category term="Training"/>
+  </entry>
+  <entry>
+    <title>Progressive overload: the one rule behind every program</title>
+    <link href="https://trainingplanner.pro/blog/progressive-overload.html"/>
+    <id>https://trainingplanner.pro/blog/progressive-overload.html</id>
+    <published>2026-11-21T08:00:00Z</published>
+    <updated>2026-11-21T08:00:00Z</updated>
+    <summary>Muscles and strength grow when training asks a little more of them than last time. What progressive overload is, the ways to add to it, how to tell it's working, and how TrainingPlanner keeps track of it set by set.</summary>
     <category term="Training"/>
   </entry>
   <entry>

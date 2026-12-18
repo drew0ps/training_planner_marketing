@@ -71,38 +71,38 @@
   <!-- blog -->
   <url>
     <loc>https://trainingplanner.pro/blog/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://trainingplanner.pro/blog/quick-start-push-legs-pull.html</loc>
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
-    <loc>https://trainingplanner.pro/blog/progressive-overload.html</loc>
-    <lastmod>2026-11-21</lastmod>
-  </url>
-  <url>
     <loc>https://trainingplanner.pro/blog/double-progression.html</loc>
     <lastmod>2026-11-21</lastmod>
   </url>
   <url>
-    <loc>https://trainingplanner.pro/blog/five-by-five-strength.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://trainingplanner.pro/blog/progressive-overload.html</loc>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://trainingplanner.pro/blog/how-a-training-plan-is-built.html</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://trainingplanner.pro/blog/linear-progression.html</loc>
+    <loc>https://trainingplanner.pro/blog/five-by-five-strength.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/push-legs-pull.html</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://trainingplanner.pro/blog/coaching-trainer-and-client.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://trainingplanner.pro/blog/push-legs-pull.html</loc>
+    <loc>https://trainingplanner.pro/blog/full-body-a-b.html</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
@@ -110,8 +110,184 @@
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://trainingplanner.pro/blog/full-body-a-b.html</loc>
+    <loc>https://trainingplanner.pro/blog/linear-progression.html</loc>
     <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/machine-full-body.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/pyramid-upper-lower.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/push-pull-legs-twice-a-week.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/periodization.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/warm-up-sets.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/one-rep-max-and-percentages.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/power-and-hypertrophy.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/conditioning-circuits.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/kettlebell-full-body.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/top-sets-and-back-off-sets.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/ten-by-ten-volume.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/muscle-recovery-and-exercise-feedback.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/bench-specialization.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/two-day-full-body.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/bodyweight-at-home.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/lean-build.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/readiness-and-daily-adjustment.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/rep-range-waves.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/undulating-periodization.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/drop-sets-rest-pause-and-myo-reps.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/pyramid-sets.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/effective-sets-and-weekly-volume.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/athletic-power.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/push-pull-legs-upper-lower.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/block-periodization.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/max-effort-and-speed.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/squat-bench-deadlift.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/rpe-and-rir.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/full-body-undulating.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/golden-era-split.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/arm-specialization.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/strength-wave.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/tiered-full-body.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/strength-peak.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/supersets-and-circuits.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/high-frequency-push-pull.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/deload-weeks.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/dumbbell-full-body.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/bodyweight-strength.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/choosing-a-training-split.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/bro-split.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/linear-and-reverse-linear-periodization.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/pendulum-periodization.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://trainingplanner.pro/blog/glutes-and-legs-focus.html</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <!-- /blog -->
 </urlset>

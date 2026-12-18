@@ -1468,6 +1468,17 @@ footer .legal {
   font-size: 0.85rem;
 }
 
+footer .listed-on {
+  display: block;
+  line-height: 0;
+}
+
+footer .listed-on img {
+  display: block;
+  width: 165px;
+  height: auto;
+}
+
 /* Scroll-driven reveal, only where supported and motion is welcome */
 
 @supports (animation-timeline: view()) {

@@ -72,6 +72,10 @@ HTML, `styles.css` and the images, with a few scripts that rewrite them.
 - **Smart App Banner:** the `apple-itunes-app` meta tag makes Safari on iPhone and iPad offer the
   app at the top of the page.
 - **Prices:** shown in CHF, as set in App Store Connect; the App Store shows each storefront's own.
+- **Mac Apps Today's badge:** the home page's footer shows the directory's badge, linked to the app's
+  entry there. Its free listing needs the badge on the page and checks for it, so it stays for as long as
+  the listing is wanted. The picture is loaded from macappstoday.com, the only thing the page loads
+  from another site, in the light or the dark version to match the visitor's appearance.
 
 ## Blog
 

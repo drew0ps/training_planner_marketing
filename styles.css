@@ -1350,6 +1350,11 @@ p + p {
   margin-top: 2rem;
 }
 
+.from-blog-follow {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
 /* DietApp Pro, the developer's other app, below the final call to action */
 
 .sibling {

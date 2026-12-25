@@ -29,6 +29,29 @@ for source in "$framed"/*.png; do
     "$source" --out "$site/screenshots/$name.png" > /dev/null
 done
 
+# The same screens for visitors in the United States, with weights in pounds and lengths in
+# inches (swift Branding/make-screenshots.swift --us writes them to Branding/Screenshots/US/Framed).
+# The home page shows them in place of the others by the visitor's time zone, so each screen
+# the page would change needs its twin here: a missing one is reported at the end.
+us="$app/Branding/Screenshots/US/Framed"
+missing=0
+if ls "$us"/*.png > /dev/null 2>&1; then
+  mkdir -p "$site/screenshots/us"
+  rm -f "$site/screenshots/us"/*.png
+  for source in "$us"/*.png; do
+    name="$(basename "$source" .png)"
+    sips --resampleWidth 640 -s format png \
+      "$source" --out "$site/screenshots/us/$name.png" > /dev/null
+  done
+  shown="$(grep -o 'src="screenshots/[^"/]*\.png"' "$site/index.html" | sed 's/.*\/\(.*\)"/\1/')"
+  for name in $(echo "$shown" | sort -u); do
+    if [ ! -f "$site/screenshots/us/$name" ]; then
+      echo "index.html shows $name, which has no twin in pounds" >&2
+      missing=1
+    fi
+  done
+fi
+
 # The other devices, from swift Branding/make-device-shots.swift
 devices="$app/Branding/Screenshots/Framed"
 mkdir -p "$site/screenshots/devices"
@@ -58,3 +81,4 @@ sips --resampleWidth 180 -s format png \
   "$app/Branding/AppIcon-1024.png" --out "$site/apple-touch-icon.png" > /dev/null
 
 ls -la "$site/screenshots" "$site/og-image.png" "$site/apple-touch-icon.png"
+exit "$missing"

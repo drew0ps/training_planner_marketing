@@ -28,6 +28,53 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
+<script>
+  // A visitor in the United States sees the app as it shows itself there: weights in pounds and
+  // lengths in inches. Those screens and clips are in screenshots/us and clips/us under the same
+  // names (scripts/update-screenshots.sh and scripts/update-clips.sh copy them), and each address
+  // is changed as the page is read, before the picture is asked for. The United States are told
+  // by the device's time zone; ?units=us or ?units=metric in the address decides it by hand.
+  // Today, the one screen the page loads at once, shows no weights and stays. Nothing is stored
+  // or sent.
+  (() => {
+    const asked = new URLSearchParams(location.search).get("units");
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    const states = ["New_York", "Detroit", "Chicago", "Menominee", "Denver", "Boise", "Phoenix",
+      "Los_Angeles", "Anchorage", "Juneau", "Sitka", "Metlakatla", "Yakutat", "Nome", "Adak",
+      "Indiana", "Kentucky/", "North_Dakota/", "Louisville", "Knox_IN", "Fort_Wayne", "Shiprock",
+      "Atka"];
+    const american = zone === "Pacific/Honolulu" || zone.startsWith("US/")
+      || states.some((name) => zone.startsWith(`America/${name}`));
+    if (asked === "metric" || (asked !== "us" && !american)) return;
+
+    const twin = (address) => (address === "screenshots/01-today.png" ? address
+      : address.replace(/^(screenshots|clips)\/(?=[^/]+$)/, "$1/us/"));
+    const change = (node) => {
+      for (const name of ["src", "poster", "href"]) {
+        const address = node.getAttribute(name);
+        if (address && twin(address) !== address) node.setAttribute(name, twin(address));
+      }
+      if (node.dataset.usAlt) node.alt = node.dataset.usAlt;
+    };
+    new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== Node.ELEMENT_NODE) continue;
+          change(node);
+          node.querySelectorAll("[src], [poster], [href]").forEach(change);
+        }
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true });
+
+    // A twin that is missing gives way to the picture it stood in for.
+    addEventListener("error", (event) => {
+      const picture = event.target;
+      if (picture.tagName !== "IMG") return;
+      const address = picture.getAttribute("src") || "";
+      if (address.startsWith("screenshots/us/")) picture.setAttribute("src", address.replace("/us/", "/"));
+    }, true);
+  })();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -168,7 +215,8 @@
           the calendar, the body, the board and the medals. No sound.</p>
       </div>
       <!-- The clips come from scripts/update-clips.sh, named by data-clip. Without the script at the
-        end of the page each line opens its clip, and the first plays with the browser's controls. -->
+        end of the page each line opens its clip, and the first plays with the browser's controls.
+        In the United States the script in the head has put clips/us in each address. -->
       <div class="tour">
         <div class="tour-stage">
           <div class="phone">
@@ -393,7 +441,9 @@
           <div class="phone">
             <img src="screenshots/02-log-set.png" width="640" height="1336" loading="lazy"
               alt="Logging a bench press top set: 110 kg for 5 reps, the warm-up ramp, plates per side,
-                an RPE row and the Log set button">
+                an RPE row and the Log set button"
+              data-us-alt="Logging a bench press top set: 245 lb for 5 reps, the warm-up ramp, plates
+                per side, an RPE row and the Log set button">
           </div>
           <div class="phone" aria-hidden="true">
             <img src="screenshots/03-workout-rest.png" width="640" height="1336" loading="lazy" alt="">
@@ -422,7 +472,9 @@
           <div class="phone">
             <img src="screenshots/05-next-cycle.png" width="640" height="1336" loading="lazy"
               alt="The Next Cycle review: bench press moves from 110 kg to 112.5 kg because every rep was
-                done, the other exercises stay as planned">
+                done, the other exercises stay as planned"
+              data-us-alt="The Next Cycle review: bench press moves from 245 lb to 250 lb because every
+                set reached the top of its range, the other exercises stay as planned">
           </div>
           <div class="phone" aria-hidden="true">
             <img src="screenshots/04-evaluation.png" width="640" height="1336" loading="lazy" alt="">
@@ -1327,7 +1379,8 @@
     let wanted = !calm.matches;
     let visible = false;
 
-    const still = (link) => `clips/${link.dataset.clip}.jpg`;
+    // A clip's still stands beside it under the same name.
+    const still = (link) => link.getAttribute("href").replace(/\.mp4$/, ".jpg");
 
     // Downloads a clip ahead of its turn, so the change from one to the next has no gap.
     const fetchAhead = (link) => {

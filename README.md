@@ -10,8 +10,8 @@ HTML, `styles.css` and the images, with a few scripts that rewrite them.
 | --- | --- |
 | `index.html` | The page. Copy follows the App Store listing in the app repository's `docs/`. |
 | `styles.css` | Styles. Colours come from `Branding/BRAND.md` in the app repository. |
-| `screenshots/*.png` | The app's dark captures on Apple's iPhone chrome, 640 px wide; `devices/` has the iPad, Mac, Watch and Duo. |
-| `clips/*.mp4`, `clips/*.jpg` | The app filmed in use, one clip per moment, 720 px wide and silent, each with its first frame as a still. |
+| `screenshots/*.png` | The app's dark captures on Apple's iPhone chrome, 640 px wide; `devices/` has the iPad, Mac, Watch and Duo, `us/` the same screens in pounds and inches (see Units below). |
+| `clips/*.mp4`, `clips/*.jpg` | The app filmed in use, one clip per moment, 720 px wide and silent, each with its first frame as a still; `us/` has the same clips in pounds and inches. |
 | `og-image.png` | The link preview image, from the App Store search-results artwork. |
 | `favicon.svg`, `apple-touch-icon.png` | The mark and the app icon. |
 | `press.html`, `press/` | The press kit: a fact sheet, texts to quote, pictures and a video, and the same as one zip. `press/fact-sheet.txt` is written by hand. |
@@ -42,6 +42,17 @@ HTML, `styles.css` and the images, with a few scripts that rewrite them.
   `index.html` names each clip (`data-clip`) with a line about it and plays them on one phone, laid
   over the display of a framed screenshot: a new clip needs a line there, and the script says so when
   the page names a clip that is no longer filmed.
+- **Units:** a visitor in the United States sees the home page's iPhone screens and clips in pounds
+  and inches, as the app shows itself on a device set to the United States. The script in the head
+  of `index.html` tells the United States by the device's time zone and puts `us/` into each address
+  under `screenshots/` and `clips/` as the page is read; `?units=us` or `?units=metric` in the
+  address decides it by hand, for a look. The pounds set comes from the app repository
+  (`Branding/capture-ios.sh iphone --us`, `swift Branding/make-screenshots.swift --us` and
+  `Branding/capture-clips.sh --us`), and the two update scripts copy it when it is there and say
+  which screen or clip of the page has no twin in pounds. A picture whose description names a weight
+  has the pounds wording in `data-us-alt`. Today (`01-today.png`), the one screen the page loads at
+  once, shows no weights and is the same for everyone. Still in kilograms for everyone: the iPad, Mac
+  and Watch pictures, the AI coach's example with its two pictures, the press kit and the blog.
 - **Press kit:** `scripts/update-press-kit.sh` copies the icon, the device picture, six App Store
   screenshots and the App Store's app preview video into `press/` and zips them with the fact sheet.
   Facts change in three places together: `press.html`, `press/fact-sheet.txt` and the App Store

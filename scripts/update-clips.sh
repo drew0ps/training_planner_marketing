@@ -30,12 +30,29 @@ for source in "$filmed"/*.mp4; do
   ffmpeg -y -v error -i "$source" -frames:v 1 -q:v 4 "$site/clips/$name.jpg"
 done
 
+# The same clips for visitors in the United States, in pounds and inches (Branding/capture-clips.sh
+# --us films them to Branding/Clips/US/Web). The home page plays them by the visitor's time zone.
+american="$app/Branding/Clips/US/Web"
+if ls "$american"/*.mp4 > /dev/null 2>&1; then
+  mkdir -p "$site/clips/us"
+  rm -f "$site/clips/us"/*.mp4 "$site/clips/us"/*.jpg
+  for source in "$american"/*.mp4; do
+    name="$(basename "$source" .mp4)"
+    cp "$source" "$site/clips/us/$name.mp4"
+    ffmpeg -y -v error -i "$source" -frames:v 1 -q:v 4 "$site/clips/us/$name.jpg"
+  done
+fi
+
 ls -la "$site/clips"
 
 missing=0
 for name in $(grep -o 'data-clip="[^"]*"' "$site/index.html" | sed 's/.*="\(.*\)"/\1/' | sort -u); do
   if [ ! -f "$site/clips/$name.mp4" ]; then
     echo "index.html shows the clip \"$name\", which wasn't filmed" >&2
+    missing=1
+  fi
+  if [ -d "$site/clips/us" ] && [ ! -f "$site/clips/us/$name.mp4" ]; then
+    echo "index.html shows the clip \"$name\", which wasn't filmed in pounds" >&2
     missing=1
   fi
 done

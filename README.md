@@ -42,6 +42,10 @@ HTML, `styles.css` and the images, with a few scripts that rewrite them.
   `index.html` names each clip (`data-clip`) with a line about it and plays them on one phone, laid
   over the display of a framed screenshot: a new clip needs a line there, and the script says so when
   the page names a clip that is no longer filmed.
+- **No medals:** the site shows no picture and no clip of the app's medals since December 25, 2026,
+  on the owner's word: the gallery's picture, the clip and the press kit's picture came off, and the
+  three update scripts leave them out (`left_out` in each of the first two, the list in the third).
+  The medals are still named among the features, in words.
 - **Units:** a visitor in the United States sees the home page's iPhone screens and clips in pounds
   and inches, as the app shows itself on a device set to the United States. The script in the head
   of `index.html` tells the United States by the device's time zone and puts `us/` into each address
@@ -53,7 +57,7 @@ HTML, `styles.css` and the images, with a few scripts that rewrite them.
   has the pounds wording in `data-us-alt`. Today (`01-today.png`), the one screen the page loads at
   once, shows no weights and is the same for everyone. Still in kilograms for everyone: the iPad, Mac
   and Watch pictures, the AI coach's example with its two pictures, the press kit and the blog.
-- **Press kit:** `scripts/update-press-kit.sh` copies the icon, the device picture, six App Store
+- **Press kit:** `scripts/update-press-kit.sh` copies the icon, the device picture, five App Store
   screenshots and the App Store's app preview video into `press/` and zips them with the fact sheet.
   Facts change in three places together: `press.html`, `press/fact-sheet.txt` and the App Store
   listing. The download button in `press.html` says the zip's size.

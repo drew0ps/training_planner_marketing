@@ -9,6 +9,9 @@
 # Open Graph image is the App Store search-results artwork, and the touch
 # icon is the app icon.
 #
+# The picture of the medals is taken and not copied: the site doesn't show
+# the medals (the owner's word of December 25, 2026).
+#
 # Usage: scripts/update-screenshots.sh [path to the app repository]
 set -eu
 
@@ -21,10 +24,14 @@ if [ ! -d "$framed" ]; then
   exit 1
 fi
 
+# Taken, and left out of the site
+left_out="16-medals"
+
 mkdir -p "$site/screenshots"
 rm -f "$site/screenshots"/*.jpg
 for source in "$framed"/*.png; do
   name="$(basename "$source" .png)"
+  case " $left_out " in *" $name "*) continue ;; esac
   sips --resampleWidth 640 -s format png \
     "$source" --out "$site/screenshots/$name.png" > /dev/null
 done
@@ -40,6 +47,7 @@ if ls "$us"/*.png > /dev/null 2>&1; then
   rm -f "$site/screenshots/us"/*.png
   for source in "$us"/*.png; do
     name="$(basename "$source" .png)"
+    case " $left_out " in *" $name "*) continue ;; esac
     sips --resampleWidth 640 -s format png \
       "$source" --out "$site/screenshots/us/$name.png" > /dev/null
   done

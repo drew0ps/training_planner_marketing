@@ -1,7 +1,8 @@
 #!/bin/sh
 # Builds the press kit from the app repository: the app icon, all the devices in one
-# picture, six App Store screenshots, the app in a short video and the fact sheet, in
-# press/ and as one zip.
+# picture, five App Store screenshots, the app in a short video and the fact sheet, in
+# press/ and as one zip. The App Store's picture of the medals stays out of it: the site
+# doesn't show the medals (the owner's word of December 25, 2026).
 #
 # The screenshots are the composed App Store set (Branding/Screenshots/AppStore, from
 # swift Branding/make-screenshots.swift), saved as JPEG: they have no transparency, and a
@@ -28,8 +29,9 @@ sips --resampleWidth 2400 -s format png "$app/Branding/CreativeAssets/DeviceLine
   --out "$press/devices.png" > /dev/null
 
 # App Store name → the name in the kit
+rm -f "$press/screenshot-medals.jpg"
 for pair in 01-today:today 03-workout:workout 04-evaluation:evaluation 09-board:board \
-  11-readiness:readiness 14-medals:medals; do
+  11-readiness:readiness; do
   source="${pair%%:*}"
   name="${pair##*:}"
   sips -s format jpeg -s formatOptions 88 "$shots/$source.png" \

@@ -9,6 +9,9 @@
 # The page names its clips itself (the data-clip attributes in index.html), with a line
 # about each: a clip the page names and the app no longer films is reported at the end.
 #
+# The clip of the medals is filmed and not copied: the site doesn't show the medals (the
+# owner's word of December 25, 2026).
+#
 # Usage: scripts/update-clips.sh [path to the app repository]
 set -eu
 
@@ -22,10 +25,14 @@ if ! ls "$filmed"/*.mp4 > /dev/null 2>&1; then
 fi
 command -v ffmpeg > /dev/null || { echo "ffmpeg is needed: brew install ffmpeg" >&2; exit 1; }
 
+# Filmed, and left out of the site
+left_out="medals"
+
 mkdir -p "$site/clips"
 rm -f "$site/clips"/*.mp4 "$site/clips"/*.jpg
 for source in "$filmed"/*.mp4; do
   name="$(basename "$source" .mp4)"
+  case " $left_out " in *" $name "*) continue ;; esac
   cp "$source" "$site/clips/$name.mp4"
   ffmpeg -y -v error -i "$source" -frames:v 1 -q:v 4 "$site/clips/$name.jpg"
 done
@@ -38,6 +45,7 @@ if ls "$american"/*.mp4 > /dev/null 2>&1; then
   rm -f "$site/clips/us"/*.mp4 "$site/clips/us"/*.jpg
   for source in "$american"/*.mp4; do
     name="$(basename "$source" .mp4)"
+    case " $left_out " in *" $name "*) continue ;; esac
     cp "$source" "$site/clips/us/$name.mp4"
     ffmpeg -y -v error -i "$source" -frames:v 1 -q:v 4 "$site/clips/us/$name.jpg"
   done

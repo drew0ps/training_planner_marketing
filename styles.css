@@ -1355,7 +1355,82 @@ p + p {
   color: var(--muted);
 }
 
-/* DietApp Pro, the developer's other app, below the final call to action */
+/* DietApp Pro, the companion app. Three places: a line in the hero that leads to its part of the
+   page, that part (a step like the coach's and the watch's, on a tinted band, with two of its own
+   phones), and a panel below the final call to action. */
+
+.hero-companion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: 32rem;
+  margin-top: 1.75rem;
+  padding: 0.6rem 1rem 0.6rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.hero-companion:hover,
+.hero-companion:focus-visible {
+  border-color: var(--accent);
+}
+
+.hero-companion img {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 22%;
+}
+
+.hero-companion strong {
+  color: var(--text);
+}
+
+.hero-companion svg {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--accent);
+}
+
+.companion {
+  border-block: 1px solid var(--line);
+  background: var(--accent-soft);
+}
+
+.companion .step {
+  padding-block: 0;
+}
+
+.companion-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.companion-eyebrow img {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 22%;
+  box-shadow: var(--shadow);
+}
+
+.companion .cta-row {
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 52rem) {
+  .companion .step-copy {
+    order: 2;
+  }
+}
+
 
 .sibling {
   padding-bottom: clamp(4rem, 9vw, 7rem);

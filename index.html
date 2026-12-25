@@ -180,6 +180,17 @@
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/>
             </svg>No server, no ads, no analytics</li>
         </ul>
+        <!-- DietApp Pro, the companion app, named here for the visitor who reads no further: the
+          line leads to its part of the page (#dietapp) -->
+        <a class="hero-companion" href="#dietapp">
+          <img src="dietapp/apple-touch-icon.png" width="180" height="180" alt="">
+          <span><strong>Companion app: DietApp Pro.</strong> Log your food there, and see it on
+            Today here.</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 5v14m0 0l-6-6m6 6l6-6"/>
+          </svg>
+        </a>
       </div>
       <div class="hero-visual">
         <div class="phone phone-main">
@@ -384,6 +395,59 @@
                 minus buttons">
             <img src="screenshots/devices/watch-rest.png" width="502" height="582" loading="lazy"
               alt="The rest timer on the Apple Watch counting down to the next set">
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- DietApp Pro, the developer's food tracker (dietapp/), as the companion app. What the two
+    apps pass each other goes through Apple Health and follows their settings: here Save workouts
+    to Apple Health and Show nutrition on Today, there Apple Health and Days with a Workout. Its
+    App Store link carries a campaign of its own (ct=trainingplanner-site), so App Analytics
+    counts what this page sends there, and the link to its page hands the same name on. The
+    pictures are its page's (README, DietApp Pro). -->
+  <section id="dietapp" class="section companion" aria-labelledby="dietapp-title">
+    <div class="wrap">
+      <article class="step reveal">
+        <div class="step-copy">
+          <p class="eyebrow companion-eyebrow">
+            <img src="dietapp/apple-touch-icon.png" width="180" height="180" loading="lazy" alt="">
+            Companion app
+          </p>
+          <h2 id="dietapp-title">DietApp Pro, for what you eat</h2>
+          <p>A calorie and macro tracker for iPhone and Apple Watch, from the same developer. Log what
+            you eat in seconds by typing or speaking, and keep your calories, protein, carbs and fat
+            in view. The two apps pass each other what you log, through Apple Health:</p>
+          <ul>
+            <li>What you eat shows on Today here: calories on a big dial, protein, carbs and fat in
+              rings, and your protein per kilogram of body weight.</li>
+            <li>A workout you finish here makes that day a training day there, and its target gains
+              the extra calories and carbs you set.</li>
+            <li>The weight and body fat you enter here arrive in DietApp Pro's progress too.</li>
+          </ul>
+          <p class="coach-note">Each of the three is a switch in the apps' settings, off until you
+            turn it on. DietApp Pro is free to start: a complete food diary, with no time limit.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary"
+              href="https://apps.apple.com/app/apple-store/id6828400035?pt=129644199&amp;ct=trainingplanner-site&amp;mt=8">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 002 2h10a2 2 0 002-2v-2" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Get DietApp Pro
+            </a>
+            <a class="btn btn-ghost" href="dietapp/?ct=trainingplanner-site">More about DietApp Pro</a>
+          </div>
+        </div>
+        <div class="step-visual">
+          <div class="phone">
+            <img src="dietapp/screenshots/01-today.png" width="640" height="1336" loading="lazy"
+              alt="DietApp Pro's Today on the iPhone: the calories left on a big ring with protein,
+                carbs, fat and water around it, a 29-day streak, and breakfast logged beside its plan">
+          </div>
+          <div class="phone" aria-hidden="true">
+            <img src="dietapp/screenshots/07-insights.png" width="640" height="1336" loading="lazy" alt="">
           </div>
         </div>
       </article>
@@ -984,11 +1048,12 @@
               <path d="M12 21s-7-4.6-7-10.5A4.5 4.5 0 0112 7a4.5 4.5 0 017 3.5C19 16.4 12 21 12 21z"/>
             </svg>
             <div><strong>Apple Health, if you want it</strong><span>Finished workouts, body weight, body fat
-              and waist can be saved to Health. Only if you turn on readiness does the app read anything:
-              your heart rate variability, resting heart rate, sleep and other apps' workouts, worked out
-              on the device and kept there, never synced or sent. The watch records the workouts you start
-              on it, and the app reads their heart rate and calories back from Health to show them: on
-              the device, never in iCloud.</span></div>
+              and waist can be saved to Health. The app reads only what you turn on: for readiness your
+              heart rate variability, resting heart rate, sleep and other apps' workouts, and for the
+              nutrition on Today the calories, protein, carbs and fat a food tracker saved. It's worked
+              out on the device and kept there, never synced or sent. The watch records the workouts
+              you start on it, and the app reads their heart rate and calories back from Health to show
+              them: on the device, never in iCloud.</span></div>
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1292,20 +1357,20 @@
     </div>
   </section>
 
-  <!-- DietApp Pro, the developer's other app (dietapp/), on the App Store too. Its words follow its
-    own page (README, DietApp Pro). -->
-  <section id="dietapp" class="sibling" aria-labelledby="dietapp-title">
+  <!-- DietApp Pro once more, for whoever read to the end: a line under the final call to action
+    that leads to its page with the campaign's name, like the buttons of its part above -->
+  <section class="sibling" aria-label="DietApp Pro, the companion app">
     <div class="wrap">
       <div class="sibling-panel reveal">
         <img src="dietapp/apple-touch-icon.png" width="180" height="180" loading="lazy" alt="">
         <div class="sibling-copy">
-          <p class="eyebrow">Also from the same developer</p>
-          <h2 id="dietapp-title">DietApp Pro</h2>
-          <p>Calories, macros and meal plans for iPhone and Apple Watch. Log what you eat in seconds by
-            typing or speaking, keep your calories and macros in view, and see your progress take shape.
-            Your data stays on your iPhone and in your own iCloud.</p>
+          <p class="eyebrow">Companion app</p>
+          <h2>DietApp Pro</h2>
+          <p>Calories, macros and meal plans for iPhone and Apple Watch. What you log there shows on
+            Today here, and a workout here makes it a training day there. Your data stays on your
+            iPhone and in your own iCloud.</p>
         </div>
-        <a class="btn btn-ghost" href="dietapp/">See DietApp Pro</a>
+        <a class="btn btn-ghost" href="dietapp/?ct=trainingplanner-site">See DietApp Pro</a>
       </div>
     </div>
   </section>

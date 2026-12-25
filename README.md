@@ -154,8 +154,22 @@ client) are listed first, under Using TrainingPlanner. A post's section is its `
 - **On the App Store:** the three buttons ("Get the app" in the top bar, "Download on the App Store" in
   the hero and the closing section) and the JSON-LD's `installUrl` lead to the listing,
   `https://apps.apple.com/us/app/dietapp-pro/id6828400035`, since December 1, 2026; they said "Coming
-  soon" until then. TrainingPlanner's home page has a panel for the app below its closing section
-  (`#dietapp` in `index.html`), "Also from the same developer".
+  soon" until then.
+- **The companion app on TrainingPlanner's home page**, since December 25, 2026, in three places: a
+  line in the hero that leads to `#dietapp`, that section after the Watch's (what the two apps pass
+  each other through Apple Health, with the app's Today and Insights screens from
+  `dietapp/screenshots/`) and a panel below the closing section. What the section says follows the two
+  apps' settings: TrainingPlanner's Save workouts to Apple Health (workouts, weight and body fat go to
+  Health) and Show nutrition on Today (food is read from Health), DietApp Pro's Apple Health (food
+  goes to Health, weight and body fat are read) and Days with a Workout (a day with a workout of ten
+  minutes or more is a training day). Change it when either app's settings do.
+- **Counting what the home page sends here:** the section's App Store button carries a campaign of
+  its own, `?pt=129644199&ct=trainingplanner-site&mt=8` (the provider token is the same for both
+  apps), which App Store Connect shows under DietApp Pro › Analytics › Acquisition › Campaigns once
+  it has five installs. The home page's links to this page are `dietapp/?ct=trainingplanner-site`: a
+  visitor with `?ct=` in the address gets that campaign on this page's three App Store buttons, by
+  the script at the end of `dietapp/index.html`, as on the home page. `scripts/set-campaign.sh`
+  touches only TrainingPlanner's links.
 - **A version in review:** `dietapp/scripts/set-notice.sh 2.0.16 2.0.12 "a new Today, amounts on a dial
   and the Apple Watch app in four pages"` puts the site's notice on top of the page (the site's script,
   pointed at this folder), and `dietapp/scripts/set-notice.sh --clear` takes it off on release day. Set
